@@ -59,6 +59,9 @@ public class WorkflowQueryServiceImpl {
         WfTemplateVersion version = versionMapper.selectById(instance.getTemplateVersionId());
         if (version != null) {
             detail.setTemplateVersion(version.getVersion());
+            // 返回冻结版本的表单配置和流程定义，确保历史实例回显使用创建时的字段定义
+            detail.setFormConfig(version.getFormConfig());
+            detail.setProcessDefinition(version.getProcessDefinition());
         }
 
         // 查询表单数据

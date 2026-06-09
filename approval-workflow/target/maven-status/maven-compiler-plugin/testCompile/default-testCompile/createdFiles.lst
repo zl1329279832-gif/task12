@@ -1,0 +1,3 @@
+com\example\workflow\ConditionEvaluatorTest.class
+com\example\workflow\TemplateVersionIsolationTest.class
+com\example\workflow\WorkflowEngineTest.class

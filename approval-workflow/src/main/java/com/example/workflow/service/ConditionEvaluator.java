@@ -79,11 +79,11 @@ public class ConditionEvaluator {
     private boolean compare(Object fieldValue, String operator, JsonNode valueNode) {
         ConditionOperator op = ConditionOperator.valueOf(operator);
 
-        // 数字比较
-        if (fieldValue instanceof Number) {
-            BigDecimal fieldNum = new BigDecimal(fieldValue.toString());
-            BigDecimal condNum = new BigDecimal(valueNode.asText());
+        // 尝试将字段值解析为数字（处理数据库中存储为字符串的数字值）
+        BigDecimal fieldNum = toBigDecimal(fieldValue);
+        BigDecimal condNum = toBigDecimal(valueNode.asText());
 
+        if (fieldNum != null && condNum != null) {
             return switch (op) {
                 case GT -> fieldNum.compareTo(condNum) > 0;
                 case GTE -> fieldNum.compareTo(condNum) >= 0;
@@ -130,5 +130,25 @@ public class ConditionEvaluator {
             }
             default -> false;
         };
+    }
+
+    /**
+     * 尝试将值转换为BigDecimal，转换失败返回null
+     */
+    private BigDecimal toBigDecimal(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number) {
+            return new BigDecimal(value.toString());
+        }
+        if (value instanceof String) {
+            try {
+                return new BigDecimal((String) value);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
     }
 }

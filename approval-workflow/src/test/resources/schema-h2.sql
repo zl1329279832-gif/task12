@@ -128,10 +128,11 @@ CREATE TABLE IF NOT EXISTS wf_attachment (
 );
 
 CREATE TABLE IF NOT EXISTS wf_audit_log (
-    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
-    instance_id     BIGINT,
-    template_id     BIGINT,
-    operator_id     BIGINT       NOT NULL,
+    id                BIGINT AUTO_INCREMENT PRIMARY KEY,
+    instance_id       BIGINT,
+    template_id       BIGINT,
+    template_version_id BIGINT,
+    operator_id       BIGINT       NOT NULL,
     operator_name   VARCHAR(64),
     operation_type  VARCHAR(32)  NOT NULL,
     operation_desc  VARCHAR(512),
@@ -152,14 +153,16 @@ CREATE TABLE IF NOT EXISTS sys_user (
     real_name   VARCHAR(64)  NOT NULL,
     dept_id     BIGINT,
     superior_id BIGINT,
-    roles       VARCHAR(256)
+    roles       VARCHAR(256),
+    deleted     TINYINT      NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS sys_dept (
     id          BIGINT AUTO_INCREMENT PRIMARY KEY,
     dept_name   VARCHAR(128) NOT NULL,
     parent_id   BIGINT       DEFAULT 0,
-    leader_id   BIGINT
+    leader_id   BIGINT,
+    deleted     TINYINT      NOT NULL DEFAULT 0
 );
 
 -- 初始化测试数据

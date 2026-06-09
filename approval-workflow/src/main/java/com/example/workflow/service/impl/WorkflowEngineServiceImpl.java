@@ -72,7 +72,7 @@ public class WorkflowEngineServiceImpl {
             throw new BusinessException("模板版本不存在");
         }
 
-        // 3. 创建流程实例
+        // 3. 创建流程实例（冻结模板版本和表单配置快照）
         WfInstance instance = new WfInstance();
         instance.setTemplateId(template.getId());
         instance.setTemplateVersionId(version.getId());
@@ -81,6 +81,8 @@ public class WorkflowEngineServiceImpl {
         instance.setInitiatorId(request.getInitiatorId());
         instance.setInitiatorDeptId(request.getInitiatorDeptId());
         instance.setStatus(InstanceStatus.RUNNING.getCode());
+        // 冻结表单字段定义快照，确保后续模板修改不影响此实例的字段校验和回显
+        instance.setFormDataSnapshot(version.getFormConfig());
         instanceMapper.insert(instance);
 
         // 4. 保存表单数据
@@ -101,7 +103,7 @@ public class WorkflowEngineServiceImpl {
 
             // 流转到第一个审批节点
             JsonNode firstApprovalNode = getNextNode(processDef, startNode.get("id").asText(), buildFormDataMap(request.getFormDataList()));
-            if (firstApprovalNode != null) {
+            if (firstApprovalNode != null && !"END".equals(firstApprovalNode.get("type").asText())) {
                 createTasksForNode(instance, firstApprovalNode, request.getInitiatorId(),
                         request.getInitiatorDeptId(), buildFormDataMap(request.getFormDataList()));
             } else {
@@ -114,8 +116,8 @@ public class WorkflowEngineServiceImpl {
         }
 
         // 6. 记录审计日志
-        saveAuditLog(instance.getId(), template.getId(), request.getInitiatorId(),
-                ActionType.SUBMIT.getCode(), "发起流程: " + request.getTitle());
+        saveAuditLog(instance.getId(), template.getId(), version.getId(),
+                request.getInitiatorId(), ActionType.SUBMIT.getCode(), "发起流程: " + request.getTitle());
 
         // 7. 缓存实例信息
         cacheInstance(instance);
@@ -156,6 +158,95 @@ public class WorkflowEngineServiceImpl {
     }
 
     /**
+     * 撤回后重新提交
+     * 使用当前已发布的模板版本创建新实例（不复用旧的冻结版本）
+     * 旧实例的表单数据会被复制到新实例中
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public Long resubmit(Long cancelledInstanceId) {
+        log.info("重新提交: cancelledInstanceId={}", cancelledInstanceId);
+
+        WfInstance oldInstance = instanceMapper.selectById(cancelledInstanceId);
+        if (oldInstance == null) {
+            throw new BusinessException("流程实例不存在");
+        }
+        if (!InstanceStatus.CANCELLED.getCode().equals(oldInstance.getStatus())) {
+            throw new BusinessException("只有已取消的实例可以重新提交");
+        }
+
+        // 获取当前已发布的模板版本（可能已是新版本）
+        WfTemplate template = templateMapper.selectById(oldInstance.getTemplateId());
+        if (template == null || !TemplateStatus.PUBLISHED.getCode().equals(template.getStatus())) {
+            throw new BusinessException("模板不存在或未发布");
+        }
+
+        WfTemplateVersion version = versionMapper.selectOne(
+                new LambdaQueryWrapper<WfTemplateVersion>()
+                        .eq(WfTemplateVersion::getTemplateId, template.getId())
+                        .eq(WfTemplateVersion::getVersion, template.getCurrentVersion())
+                        .eq(WfTemplateVersion::getStatus, "PUBLISHED")
+        );
+        if (version == null) {
+            throw new BusinessException("模板版本不存在");
+        }
+
+        // 创建新实例，冻结当前已发布版本
+        WfInstance newInstance = new WfInstance();
+        newInstance.setTemplateId(template.getId());
+        newInstance.setTemplateVersionId(version.getId());
+        newInstance.setInstanceNo(generateInstanceNo(template.getTemplateCode()));
+        newInstance.setTitle(oldInstance.getTitle());
+        newInstance.setInitiatorId(oldInstance.getInitiatorId());
+        newInstance.setInitiatorDeptId(oldInstance.getInitiatorDeptId());
+        newInstance.setStatus(InstanceStatus.RUNNING.getCode());
+        newInstance.setFormDataSnapshot(version.getFormConfig());
+        instanceMapper.insert(newInstance);
+
+        // 复制旧实例的表单数据到新实例
+        List<WfFormData> oldFormDataList = formDataMapper.selectList(
+                new LambdaQueryWrapper<WfFormData>()
+                        .eq(WfFormData::getInstanceId, cancelledInstanceId)
+        );
+        for (WfFormData oldFd : oldFormDataList) {
+            WfFormData newFd = new WfFormData();
+            newFd.setInstanceId(newInstance.getId());
+            newFd.setFieldCode(oldFd.getFieldCode());
+            newFd.setFieldName(oldFd.getFieldName());
+            newFd.setFieldType(oldFd.getFieldType());
+            newFd.setFieldValue(oldFd.getFieldValue());
+            formDataMapper.insert(newFd);
+        }
+
+        // 使用冻结版本的流程定义创建任务
+        try {
+            JsonNode processDef = objectMapper.readTree(version.getProcessDefinition());
+            JsonNode startNode = findStartNode(processDef);
+            Map<String, Object> formData = buildFormDataMapFromInstance(newInstance.getId());
+
+            JsonNode firstApprovalNode = getNextNode(processDef, startNode.get("id").asText(), formData);
+            if (firstApprovalNode != null && !"END".equals(firstApprovalNode.get("type").asText())) {
+                createTasksForNode(newInstance, firstApprovalNode, newInstance.getInitiatorId(),
+                        newInstance.getInitiatorDeptId(), formData);
+            } else {
+                completeInstance(newInstance);
+            }
+        } catch (Exception e) {
+            log.error("解析流程定义失败", e);
+            throw new BusinessException("流程定义格式错误: " + e.getMessage());
+        }
+
+        saveAuditLog(newInstance.getId(), template.getId(), version.getId(),
+                oldInstance.getInitiatorId(), ActionType.SUBMIT.getCode(),
+                "重新提交（原实例: " + oldInstance.getInstanceNo() + "）");
+
+        cacheInstance(newInstance);
+
+        log.info("重新提交成功: newInstanceId={}, instanceNo={}",
+                newInstance.getId(), newInstance.getInstanceNo());
+        return newInstance.getId();
+    }
+
+    /**
      * 处理通过
      */
     private void handleApprove(WfTask task, WfInstance instance, ApproveRequest request) {
@@ -193,12 +284,14 @@ public class WorkflowEngineServiceImpl {
         // 流转到下一节点
         moveToNextNode(instance, task.getNodeId());
 
-        saveAuditLog(instance.getId(), instance.getTemplateId(), request.getApproverId(),
-                ActionType.APPROVE.getCode(), "审批通过: " + task.getNodeName());
+        saveAuditLog(instance.getId(), instance.getTemplateId(), instance.getTemplateVersionId(),
+                request.getApproverId(), ActionType.APPROVE.getCode(), "审批通过: " + task.getNodeName());
     }
 
     /**
      * 处理驳回
+     * 驳回到指定节点时，必须验证该节点存在于冻结版本的流程定义中，
+     * 并根据冻结版本的节点配置重新创建任务
      */
     private void handleReject(WfTask task, WfInstance instance, ApproveRequest request) {
         task.setStatus(TaskStatus.REJECTED.getCode());
@@ -214,26 +307,53 @@ public class WorkflowEngineServiceImpl {
                 request.getApproverId(), ActionType.REJECT.getCode(), request.getComment(),
                 request.getTargetNodeId());
 
-        // 驳回到指定节点或上一节点
-        String targetNodeId = request.getTargetNodeId();
-        if (targetNodeId == null || targetNodeId.isEmpty()) {
-            targetNodeId = getPreviousNodeId(instance, task.getNodeId());
+        // 从冻结版本获取流程定义
+        JsonNode processDef;
+        try {
+            WfTemplateVersion version = versionMapper.selectById(instance.getTemplateVersionId());
+            processDef = objectMapper.readTree(version.getProcessDefinition());
+        } catch (Exception e) {
+            log.error("读取冻结版本流程定义失败", e);
+            throw new BusinessException("流程定义读取失败: " + e.getMessage());
         }
 
-        if (targetNodeId != null) {
-            // 回退到目标节点
-            instance.setCurrentNodeId(targetNodeId);
-            instanceMapper.updateById(instance);
-            createTasksForPreviousNode(instance, targetNodeId);
+        // 确定目标节点
+        String targetNodeId = request.getTargetNodeId();
+        JsonNode targetNode = null;
+
+        if (targetNodeId != null && !targetNodeId.isEmpty()) {
+            // 验证目标节点存在于冻结版本中（防止路由到新版本才有的节点）
+            targetNode = findNodeById(processDef, targetNodeId);
+            if (targetNode == null) {
+                throw new BusinessException("目标节点在当前流程版本中不存在: " + targetNodeId);
+            }
         } else {
-            // 驳回到发起人
+            // 未指定目标节点，查找上一个已审批节点
+            String previousNodeId = getPreviousNodeId(instance, task.getNodeId());
+            if (previousNodeId != null) {
+                targetNodeId = previousNodeId;
+                targetNode = findNodeById(processDef, targetNodeId);
+            }
+        }
+
+        if (targetNode != null && targetNodeId != null) {
+            // 回退到目标节点：使用冻结版本的节点定义创建任务
+            instance.setCurrentNodeId(targetNodeId);
+            instance.setCurrentNodeName(targetNode.get("name").asText());
+            instanceMapper.updateById(instance);
+
+            Map<String, Object> formData = buildFormDataMapFromInstance(instance.getId());
+            createTasksForNode(instance, targetNode, instance.getInitiatorId(),
+                    instance.getInitiatorDeptId(), formData);
+        } else {
+            // 无可回退节点，终止流程
             instance.setStatus(InstanceStatus.TERMINATED.getCode());
             instance.setFinishTime(LocalDateTime.now());
             instanceMapper.updateById(instance);
         }
 
-        saveAuditLog(instance.getId(), instance.getTemplateId(), request.getApproverId(),
-                ActionType.REJECT.getCode(), "驳回: " + task.getNodeName());
+        saveAuditLog(instance.getId(), instance.getTemplateId(), instance.getTemplateVersionId(),
+                request.getApproverId(), ActionType.REJECT.getCode(), "驳回: " + task.getNodeName());
     }
 
     /**
@@ -265,8 +385,8 @@ public class WorkflowEngineServiceImpl {
         saveComment(instance.getId(), task.getId(), task.getNodeId(), task.getNodeName(),
                 request.getApproverId(), ActionType.DELEGATE.getCode(), request.getComment(), null);
 
-        saveAuditLog(instance.getId(), instance.getTemplateId(), request.getApproverId(),
-                ActionType.DELEGATE.getCode(), "转交给用户: " + request.getDelegateToUserId());
+        saveAuditLog(instance.getId(), instance.getTemplateId(), instance.getTemplateVersionId(),
+                request.getApproverId(), ActionType.DELEGATE.getCode(), "转交给用户: " + request.getDelegateToUserId());
     }
 
     /**
@@ -288,8 +408,8 @@ public class WorkflowEngineServiceImpl {
         saveComment(instance.getId(), task.getId(), task.getNodeId(), task.getNodeName(),
                 request.getApproverId(), ActionType.WITHDRAW.getCode(), request.getComment(), null);
 
-        saveAuditLog(instance.getId(), instance.getTemplateId(), request.getApproverId(),
-                ActionType.WITHDRAW.getCode(), "撤回流程");
+        saveAuditLog(instance.getId(), instance.getTemplateId(), instance.getTemplateVersionId(),
+                request.getApproverId(), ActionType.WITHDRAW.getCode(), "撤回流程");
     }
 
     /**
@@ -306,7 +426,7 @@ public class WorkflowEngineServiceImpl {
             // 获取下一节点
             JsonNode nextNode = getNextNode(processDef, currentNodeId, formData);
 
-            if (nextNode == null) {
+            if (nextNode == null || "END".equals(nextNode.get("type").asText())) {
                 // 流程结束
                 completeInstance(instance);
             } else {
@@ -400,7 +520,10 @@ public class WorkflowEngineServiceImpl {
 
         // 评估条件
         for (JsonNode edge : outEdges) {
-            String condition = edge.has("condition") ? edge.get("condition").asText() : null;
+            String condition = null;
+            if (edge.has("condition") && !edge.get("condition").isNull()) {
+                condition = edge.get("condition").asText();
+            }
             if (conditionEvaluator.evaluate(condition, formData)) {
                 String targetNodeId = edge.get("target").asText();
                 // 查找目标节点
@@ -426,7 +549,11 @@ public class WorkflowEngineServiceImpl {
         instanceMapper.updateById(instance);
 
         // 清除缓存
-        redisTemplate.delete("workflow:instance:" + instance.getId());
+        try {
+            redisTemplate.delete("workflow:instance:" + instance.getId());
+        } catch (Exception e) {
+            log.warn("清除实例缓存失败，忽略: instanceId={}", instance.getId(), e);
+        }
 
         log.info("流程完成: instanceId={}", instance.getId());
     }
@@ -480,11 +607,12 @@ public class WorkflowEngineServiceImpl {
         commentMapper.insert(comment);
     }
 
-    private void saveAuditLog(Long instanceId, Long templateId, Long operatorId,
-                               String operationType, String operationDesc) {
+    private void saveAuditLog(Long instanceId, Long templateId, Long templateVersionId,
+                               Long operatorId, String operationType, String operationDesc) {
         WfAuditLog auditLog = new WfAuditLog();
         auditLog.setInstanceId(instanceId);
         auditLog.setTemplateId(templateId);
+        auditLog.setTemplateVersionId(templateVersionId);
         auditLog.setOperatorId(operatorId);
         auditLog.setOperationType(operationType);
         auditLog.setOperationDesc(operationDesc);
@@ -492,8 +620,12 @@ public class WorkflowEngineServiceImpl {
     }
 
     private void cacheInstance(WfInstance instance) {
-        String key = "workflow:instance:" + instance.getId();
-        redisTemplate.opsForValue().set(key, instance, 24, TimeUnit.HOURS);
+        try {
+            String key = "workflow:instance:" + instance.getId();
+            redisTemplate.opsForValue().set(key, instance, 24, TimeUnit.HOURS);
+        } catch (Exception e) {
+            log.warn("缓存实例失败，忽略: instanceId={}", instance.getId(), e);
+        }
     }
 
     private LocalDateTime calculateTimeoutTime() {
@@ -544,9 +676,18 @@ public class WorkflowEngineServiceImpl {
         return completedTasks.isEmpty() ? null : completedTasks.get(0).getNodeId();
     }
 
-    private void createTasksForPreviousNode(WfInstance instance, String nodeId) {
-        // 简化实现：重新创建该节点的任务
-        // 实际应该从历史记录中恢复
-        log.info("驳回到节点: {}", nodeId);
+    /**
+     * 在流程定义中查找指定ID的节点
+     */
+    private JsonNode findNodeById(JsonNode processDef, String nodeId) {
+        JsonNode nodes = processDef.get("nodes");
+        if (nodes != null) {
+            for (JsonNode node : nodes) {
+                if (node.get("id").asText().equals(nodeId)) {
+                    return node;
+                }
+            }
+        }
+        return null;
     }
 }

@@ -174,9 +174,10 @@ CREATE TABLE wf_attachment (
 -- -----------------------------------------------------------
 CREATE TABLE wf_audit_log (
     id              BIGINT AUTO_INCREMENT PRIMARY KEY,
-    instance_id     BIGINT       DEFAULT NULL,
-    template_id     BIGINT       DEFAULT NULL,
-    operator_id     BIGINT       NOT NULL,
+    instance_id       BIGINT       DEFAULT NULL,
+    template_id       BIGINT       DEFAULT NULL,
+    template_version_id BIGINT     DEFAULT NULL COMMENT '冻结的模板版本ID',
+    operator_id       BIGINT       NOT NULL,
     operator_name   VARCHAR(64)  DEFAULT NULL,
     operation_type  VARCHAR(32)  NOT NULL COMMENT '操作类型',
     operation_desc  VARCHAR(512) DEFAULT NULL COMMENT '操作描述',

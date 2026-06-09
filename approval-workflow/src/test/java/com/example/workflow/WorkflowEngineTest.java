@@ -73,11 +73,12 @@ class WorkflowEngineTest {
             """;
 
         // 创建并发布模板
-        Long templateId = createAndPublishTemplate(processDefinition);
+        String templateCode = "PURCHASE_TEST_1_" + System.currentTimeMillis();
+        Long templateId = createAndPublishTemplateWithCode(templateCode, processDefinition);
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_1");
+        request.setTemplateCode(templateCode);
         request.setTitle("采购申请-笔记本电脑-3000元");
         request.setInitiatorId(1L); // 张三
         request.setInitiatorDeptId(2L); // 技术部
@@ -153,7 +154,8 @@ class WorkflowEngineTest {
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_2");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-服务器-8000元");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);
@@ -230,7 +232,8 @@ class WorkflowEngineTest {
         Long templateId = createAndPublishTemplate(processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_3");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-测试驳回");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);
@@ -278,7 +281,8 @@ class WorkflowEngineTest {
         Long templateId = createAndPublishTemplate(processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_4");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-测试转交");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);
@@ -330,7 +334,8 @@ class WorkflowEngineTest {
         Long templateId = createAndPublishTemplate(processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_5");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-测试撤回");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);
@@ -396,7 +401,8 @@ class WorkflowEngineTest {
         Long templateId = createAndPublishTemplate(processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_7");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-测试非发起人撤回");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);
@@ -448,7 +454,8 @@ class WorkflowEngineTest {
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();
-        request.setTemplateCode("PURCHASE_TEST_8");
+        WfTemplate template = templateService.getTemplate(templateId);
+        request.setTemplateCode(template.getTemplateCode());
         request.setTitle("采购申请-测试版本冻结");
         request.setInitiatorId(1L);
         request.setInitiatorDeptId(2L);

@@ -26,6 +26,12 @@ public class InstanceDetail {
     private LocalDateTime createTime;
     private LocalDateTime finishTime;
 
+    /** 冻结的表单配置JSON（来自实例创建时的模板版本快照） */
+    private String formConfig;
+
+    /** 冻结的流程定义JSON（来自实例创建时的模板版本快照） */
+    private String processDefinition;
+
     /** 表单数据 */
     private List<WfFormData> formDataList;
 

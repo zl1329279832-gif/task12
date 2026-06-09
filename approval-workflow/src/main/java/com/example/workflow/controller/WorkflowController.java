@@ -43,6 +43,14 @@ public class WorkflowController {
     }
 
     /**
+     * 撤回后重新提交（使用当前已发布的模板版本创建新实例）
+     */
+    @PostMapping("/resubmit/{instanceId}")
+    public ApiResult<Long> resubmit(@PathVariable Long instanceId) {
+        return ApiResult.success(workflowEngine.resubmit(instanceId));
+    }
+
+    /**
      * 查询流程实例详情
      */
     @GetMapping("/instances/{instanceId}")
