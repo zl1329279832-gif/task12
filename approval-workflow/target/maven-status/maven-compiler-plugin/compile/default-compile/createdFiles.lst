@@ -35,6 +35,7 @@ com\example\workflow\enums\ApproverType.class
 com\example\workflow\enums\InstanceStatus.class
 com\example\workflow\mapper\WfTaskMapper.class
 com\example\workflow\domain\entity\WfFormData.class
+com\example\workflow\service\ConditionEvaluator$EvaluationResult$EvaluationResultBuilder.class
 com\example\workflow\service\impl\TemplateServiceImpl.class
 com\example\workflow\service\simulation\ProcessGraph$GraphNode$GraphNodeBuilder.class
 com\example\workflow\service\ApproverResolver.class
@@ -43,6 +44,7 @@ com\example\workflow\exception\BusinessException.class
 com\example\workflow\domain\entity\WfInstance.class
 com\example\workflow\dto\response\InstanceDetail$ApprovalRecord.class
 com\example\workflow\enums\TaskStatus.class
+com\example\workflow\service\ConditionEvaluator$EvaluationResult.class
 com\example\workflow\dto\simulation\EdgeDiffDetail$EdgeDiffDetailBuilder.class
 com\example\workflow\dto\simulation\EdgeMatchDetail.class
 com\example\workflow\service\simulation\ProcessSimulationService.class

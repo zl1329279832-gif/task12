@@ -22,6 +22,12 @@ import java.util.stream.Collectors;
 /**
  * 流程模拟引擎
  * 复用ConditionEvaluator和ApproverResolver，不创建真实流程实例
+ *
+ * 隔离约束：
+ * - 本服务仅注入只读用途的 Mapper（templateMapper, versionMapper）和审计日志 Mapper
+ * - 不注入 WfInstanceMapper, WfTaskMapper, WfFormDataMapper
+ * - 不注入 RedisTemplate
+ * - 通过 ApproverResolver 读取组织架构数据（只读操作）
  */
 @Slf4j
 @Component
@@ -39,14 +45,26 @@ public class ProcessSimulationService {
     private static final long DEFAULT_TIMEOUT_HOURS = 48;
 
     /**
-     * 单条模拟
+     * 单条模拟（公共入口，写审计日志）
      */
     public SimulationResponse simulate(SimulationRequest request) {
+        return simulate(request, true, null, null);
+    }
+
+    /**
+     * 单条模拟（包级可见，支持审计日志控制和预解析版本）
+     */
+    SimulationResponse simulate(SimulationRequest request, boolean writeAuditLog,
+                                WfTemplateVersion preResolvedVersion, WfTemplate preResolvedTemplate) {
         long startTime = System.currentTimeMillis();
 
-        // 1. 解析模板版本
-        WfTemplateVersion version = resolveVersion(request.getTemplateId(), request.getTemplateVersionId());
-        WfTemplate template = templateMapper.selectById(request.getTemplateId());
+        // 1. 解析模板版本（优先使用预解析的对象）
+        WfTemplateVersion version = preResolvedVersion != null
+                ? preResolvedVersion
+                : resolveVersion(request.getTemplateId(), request.getTemplateVersionId());
+        WfTemplate template = preResolvedTemplate != null
+                ? preResolvedTemplate
+                : templateMapper.selectById(request.getTemplateId());
 
         // 2. 构建图
         ProcessGraph graph = graphBuilder.build(version.getProcessDefinition());
@@ -116,7 +134,7 @@ public class ProcessSimulationService {
             // 按优先级排序
             outEdges.sort(Comparator.comparingInt(ProcessGraph.GraphEdge::getPriority));
 
-            // 评估条件
+            // 评估条件（使用 evaluateWithDetail 提供详细错误定位）
             ProcessGraph.GraphEdge matchedEdge = null;
             for (ProcessGraph.GraphEdge edge : outEdges) {
                 String condition = edge.getCondition();
@@ -127,8 +145,23 @@ public class ProcessSimulationService {
                     matched = true;
                     reason = "无条件边（默认路径）";
                 } else {
-                    matched = conditionEvaluator.evaluate(condition, request.getFormData());
-                    reason = matched ? "条件匹配" : "条件不匹配";
+                    ConditionEvaluator.EvaluationResult evalResult =
+                            conditionEvaluator.evaluateWithDetail(condition, request.getFormData());
+                    matched = evalResult.isMatched();
+
+                    if (matched) {
+                        reason = "条件匹配";
+                    } else {
+                        reason = "条件不匹配";
+                        if (evalResult.getFailureField() != null) {
+                            reason += String.format(" [字段:%s, 操作符:%s, 字段值:%s, 条件值:%s, 原因:%s]",
+                                    evalResult.getFailureField(),
+                                    evalResult.getFailureOperator(),
+                                    evalResult.getFailureFieldValue(),
+                                    evalResult.getFailureCondValue(),
+                                    evalResult.getFailureReason());
+                        }
+                    }
                 }
 
                 edgePath.add(EdgeMatchDetail.builder()
@@ -147,11 +180,26 @@ public class ProcessSimulationService {
             }
 
             if (matchedEdge == null) {
+                final ProcessGraph.GraphNode failedNode = currentNode;
+                Map<String, Object> errorContext = new LinkedHashMap<>();
+                errorContext.put("nodeId", failedNode.getId());
+                errorContext.put("nodeName", failedNode.getName());
+                errorContext.put("formData", request.getFormData());
+                errorContext.put("evaluatedEdges", edgePath.stream()
+                        .filter(e -> e.getSourceNodeId().equals(failedNode.getId()))
+                        .map(e -> Map.of(
+                                "target", e.getTargetNodeId(),
+                                "condition", e.getConditionJson() != null ? e.getConditionJson() : "null",
+                                "reason", e.getMatchReason()
+                        ))
+                        .collect(Collectors.toList()));
+
                 errors.add(SimulationError.builder()
                         .severity("ERROR")
                         .errorCode("NO_MATCHING_EDGE")
                         .nodeId(currentNode.getId())
                         .message("所有出边条件均不匹配: " + currentNode.getName())
+                        .context(errorContext)
                         .build());
                 break;
             }
@@ -183,8 +231,10 @@ public class ProcessSimulationService {
             }
         }
 
-        // 7. 审计日志
-        saveSimulationAuditLog(request, version, template, nodeResults, errors, startTime);
+        // 7. 审计日志（仅在 writeAuditLog=true 时写入）
+        if (writeAuditLog) {
+            saveSimulationAuditLog(request, version, template, nodeResults, errors, startTime);
+        }
 
         return SimulationResponse.builder()
                 .templateId(request.getTemplateId())
@@ -201,11 +251,12 @@ public class ProcessSimulationService {
     }
 
     /**
-     * 批量模拟
+     * 批量模拟（预解析版本，所有运行共享同一版本快照）
      */
     public BatchSimulationResponse batchSimulate(BatchSimulationRequest request) {
-        // 预解析版本（避免重复查询）
+        // 预解析版本和模板（一次性查询，批量共享，避免版本漂移）
         WfTemplateVersion version = resolveVersion(request.getTemplateId(), request.getTemplateVersionId());
+        WfTemplate template = templateMapper.selectById(request.getTemplateId());
 
         List<SimulationResponse> results = new ArrayList<>();
         for (Map<String, Object> formData : request.getFormDataSets()) {
@@ -217,7 +268,7 @@ public class ProcessSimulationService {
             singleReq.setSimulatedInitiatorDeptId(request.getSimulatedInitiatorDeptId());
 
             try {
-                results.add(simulate(singleReq));
+                results.add(simulate(singleReq, true, version, template));
             } catch (Exception e) {
                 log.error("批量模拟中单条失败", e);
                 results.add(SimulationResponse.builder()
@@ -328,8 +379,8 @@ public class ProcessSimulationService {
         String approvalType = node.getApprovalType() != null ? node.getApprovalType() : "OR_SIGN";
         builder.approvalType(approvalType);
 
-        // 超时配置
-        builder.timeoutHours(node.getTimeoutHours() != null ? node.getTimeoutHours() : DEFAULT_TIMEOUT_HOURS);
+        // 基础超时配置
+        long baseTimeoutHours = node.getTimeoutHours() != null ? node.getTimeoutHours() : DEFAULT_TIMEOUT_HOURS;
 
         // 解析审批人
         if (node.getApproverType() != null && node.getApproverValue() != null) {
@@ -348,14 +399,21 @@ public class ProcessSimulationService {
                     builder.approverResolveError("无法解析到审批人");
                     builder.predictedOutcome("SKIP（无审批人，自动跳过）");
                     builder.requiredApprovalCount(0);
+                    builder.timeoutHours(0L);
                 } else if ("COUNTERSIGN".equals(approvalType)) {
+                    // 会签：所有人并行审批，超时取单人超时
                     builder.requiredApprovalCount(approverIds.size());
+                    builder.timeoutHours(baseTimeoutHours);
                     builder.predictedOutcome("COUNTERSIGN（需全部 " + approverIds.size() + " 人通过）");
                 } else if ("SEQUENTIAL".equals(approvalType)) {
+                    // 依次审批：超时 = 单人超时 × 人数
                     builder.requiredApprovalCount(approverIds.size());
+                    builder.timeoutHours(baseTimeoutHours * approverIds.size());
                     builder.predictedOutcome("SEQUENTIAL（需 " + approverIds.size() + " 人依次通过）");
                 } else {
+                    // 或签：任一人通过即可，超时取单人超时
                     builder.requiredApprovalCount(1);
+                    builder.timeoutHours(baseTimeoutHours);
                     builder.predictedOutcome("OR_SIGN（" + approverIds.size() + " 人中任意1人通过即可）");
                 }
             } catch (Exception e) {
@@ -364,12 +422,14 @@ public class ProcessSimulationService {
                 builder.approverResolveError("审批人解析异常: " + e.getMessage());
                 builder.predictedOutcome("UNKNOWN（审批人解析失败）");
                 builder.requiredApprovalCount(0);
+                builder.timeoutHours(baseTimeoutHours);
             }
         } else {
             builder.approversResolvable(false);
             builder.approverResolveError("节点未配置审批人");
             builder.predictedOutcome("SKIP（无审批人配置）");
             builder.requiredApprovalCount(0);
+            builder.timeoutHours(0L);
         }
 
         return builder.build();

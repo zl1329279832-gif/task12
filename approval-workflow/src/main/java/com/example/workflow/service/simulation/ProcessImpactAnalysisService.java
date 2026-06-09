@@ -59,9 +59,13 @@ public class ProcessImpactAnalysisService {
         Set<String> nodeIdsA = graphA.getAllNodeIds();
         Set<String> nodeIdsB = graphB.getAllNodeIds();
 
-        // 新增节点
+        // 模糊匹配：为 nodeId 不同但语义相同的节点建立映射
+        Map<String, String> fuzzyMatchB2A = buildFuzzyNodeMapping(graphA, graphB, nodeIdsA, nodeIdsB);
+        Set<String> fuzzyMatchedA = new HashSet<>(fuzzyMatchB2A.values());
+
+        // 新增节点（排除模糊匹配的）
         for (String nodeId : nodeIdsB) {
-            if (!nodeIdsA.contains(nodeId)) {
+            if (!nodeIdsA.contains(nodeId) && !fuzzyMatchB2A.containsKey(nodeId)) {
                 ProcessGraph.GraphNode node = graphB.getNode(nodeId);
                 addedNodes.add(NodeDiffDetail.builder()
                         .nodeId(nodeId)
@@ -72,9 +76,9 @@ public class ProcessImpactAnalysisService {
             }
         }
 
-        // 删除节点
+        // 删除节点（排除模糊匹配的）
         for (String nodeId : nodeIdsA) {
-            if (!nodeIdsB.contains(nodeId)) {
+            if (!nodeIdsB.contains(nodeId) && !fuzzyMatchedA.contains(nodeId)) {
                 ProcessGraph.GraphNode node = graphA.getNode(nodeId);
                 removedNodes.add(NodeDiffDetail.builder()
                         .nodeId(nodeId)
@@ -85,7 +89,7 @@ public class ProcessImpactAnalysisService {
             }
         }
 
-        // 修改节点
+        // 精确匹配的修改节点
         Set<String> commonNodeIds = new HashSet<>(nodeIdsA);
         commonNodeIds.retainAll(nodeIdsB);
 
@@ -104,6 +108,26 @@ public class ProcessImpactAnalysisService {
                         .changedProperties(changedProps)
                         .build());
             }
+        }
+
+        // 模糊匹配的修改节点（nodeId 变更）
+        for (Map.Entry<String, String> entry : fuzzyMatchB2A.entrySet()) {
+            String idB = entry.getKey();
+            String idA = entry.getValue();
+            ProcessGraph.GraphNode nodeA = graphA.getNode(idA);
+            ProcessGraph.GraphNode nodeB = graphB.getNode(idB);
+
+            List<String> changedProps = new ArrayList<>(compareNodeProperties(nodeA, nodeB));
+            changedProps.add("nodeId");
+
+            changedNodes.add(NodeDiffDetail.builder()
+                    .nodeId(idB)
+                    .nodeName(nodeB.getName())
+                    .changeType("MODIFIED")
+                    .propertiesA(nodeA.getProperties())
+                    .propertiesB(nodeB.getProperties())
+                    .changedProperties(changedProps)
+                    .build());
         }
 
         // 4. 边差异
@@ -199,8 +223,8 @@ public class ProcessImpactAnalysisService {
                 reqB.setSimulatedInitiatorId(request.getSimulatedInitiatorId());
                 reqB.setSimulatedInitiatorDeptId(request.getSimulatedInitiatorDeptId());
 
-                SimulationResponse resultA = simulationService.simulate(reqA);
-                SimulationResponse resultB = simulationService.simulate(reqB);
+                SimulationResponse resultA = simulationService.simulate(reqA, false, null, null);
+                SimulationResponse resultB = simulationService.simulate(reqB, false, null, null);
 
                 List<String> pathA = extractPath(resultA);
                 List<String> pathB = extractPath(resultB);
@@ -285,20 +309,77 @@ public class ProcessImpactAnalysisService {
     }
 
     /**
-     * 查找两条路径首次分叉的节点
+     * 查找两条路径首次分叉的节点（返回分叉决策的源头节点）
      */
     private String findFirstDivergence(List<String> pathA, List<String> pathB) {
         int minLen = Math.min(pathA.size(), pathB.size());
         for (int i = 0; i < minLen; i++) {
             if (!pathA.get(i).equals(pathB.get(i))) {
-                return pathA.get(i); // 返回版本A中首次不同的节点
+                // 返回分叉点的前一个节点（路由决策的源头）
+                return i > 0 ? pathA.get(i - 1) : pathA.get(i);
             }
         }
-        // 前缀相同但长度不同
-        if (pathA.size() != pathB.size()) {
-            return minLen < pathA.size() ? pathA.get(minLen) : (minLen < pathB.size() ? pathB.get(minLen) : null);
+        // 前缀相同但长度不同：分叉发生在较短路径的最后一个节点
+        if (pathA.size() != pathB.size() && minLen > 0) {
+            return pathA.size() < pathB.size() ? pathA.get(minLen - 1) : pathB.get(minLen - 1);
         }
         return null; // 完全相同
+    }
+
+    /**
+     * 基于节点名称和类型建立模糊匹配映射
+     * 只对 nodeId 不同但属性匹配的节点生效
+     * @return Map<nodeIdB, nodeIdA> 的映射
+     */
+    private Map<String, String> buildFuzzyNodeMapping(ProcessGraph graphA, ProcessGraph graphB,
+                                                       Set<String> nodeIdsA, Set<String> nodeIdsB) {
+        Map<String, String> mapping = new HashMap<>();
+
+        Set<String> unmatchedA = new HashSet<>(nodeIdsA);
+        unmatchedA.removeAll(nodeIdsB);
+
+        Set<String> unmatchedB = new HashSet<>(nodeIdsB);
+        unmatchedB.removeAll(nodeIdsA);
+
+        for (String idB : unmatchedB) {
+            ProcessGraph.GraphNode nodeB = graphB.getNode(idB);
+            String bestMatchA = null;
+            int bestScore = 0;
+
+            for (String idA : unmatchedA) {
+                ProcessGraph.GraphNode nodeA = graphA.getNode(idA);
+                int score = 0;
+
+                // 类型必须相同
+                if (!Objects.equals(nodeA.getType(), nodeB.getType())) {
+                    continue;
+                }
+                score += 3;
+
+                // 名称相同得2分
+                if (Objects.equals(nodeA.getName(), nodeB.getName())) {
+                    score += 2;
+                }
+
+                // 审批类型相同得1分
+                if (Objects.equals(nodeA.getApprovalType(), nodeB.getApprovalType())) {
+                    score += 1;
+                }
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatchA = idA;
+                }
+            }
+
+            // 至少需要类型和名称匹配（≥5分）
+            if (bestMatchA != null && bestScore >= 5) {
+                mapping.put(idB, bestMatchA);
+                unmatchedA.remove(bestMatchA);
+            }
+        }
+
+        return mapping;
     }
 
     /**

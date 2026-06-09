@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.example.workflow.ProcessImpactAnalysisServiceTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.870 s -- in com.example.workflow.ProcessImpactAnalysisServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.899 s -- in com.example.workflow.ProcessImpactAnalysisServiceTest

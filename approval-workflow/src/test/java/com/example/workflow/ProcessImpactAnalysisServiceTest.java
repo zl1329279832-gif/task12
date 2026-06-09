@@ -1,10 +1,13 @@
 package com.example.workflow;
 
+import com.example.workflow.domain.entity.WfAuditLog;
 import com.example.workflow.domain.entity.WfTemplateVersion;
 import com.example.workflow.dto.request.SaveTemplateRequest;
 import com.example.workflow.dto.simulation.*;
+import com.example.workflow.mapper.WfAuditLogMapper;
 import com.example.workflow.service.impl.TemplateServiceImpl;
 import com.example.workflow.service.simulation.ProcessImpactAnalysisService;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +31,9 @@ class ProcessImpactAnalysisServiceTest {
 
     @Autowired
     private TemplateServiceImpl templateService;
+
+    @Autowired
+    private WfAuditLogMapper auditLogMapper;
 
     @Test
     @DisplayName("版本差异-结构完全相同")
@@ -334,6 +340,138 @@ class ProcessImpactAnalysisServiceTest {
 
         assertFalse(response.isStructurallyIdentical(), "结构不应相同（名称变了）");
         assertTrue(response.isBehaviorallyIdentical(), "行为应相同（路径一致）");
+    }
+
+    // ========== 模拟隔离与节点匹配测试 ==========
+
+    @Test
+    @DisplayName("版本差异-nodeId变更但语义相同应报告为修改")
+    void testDiffVersions_NodeIdChanged_FuzzyMatch() {
+        String processDefV1 = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "end"}
+                ]
+            }
+            """;
+
+        Long templateId = createAndPublishTemplate(processDefV1);
+        List<WfTemplateVersion> versions = templateService.listVersions(templateId);
+        Long versionIdA = versions.get(0).getId();
+
+        // V2: 设计器重新生成了 nodeId，但名称和类型相同
+        String processDefV2 = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "node_001", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "node_001"},
+                    {"source": "node_001", "target": "end"}
+                ]
+            }
+            """;
+
+        publishNewVersion(templateId, processDefV2);
+        versions = templateService.listVersions(templateId);
+        Long versionIdB = versions.get(0).getId();
+
+        VersionDiffRequest request = new VersionDiffRequest();
+        request.setTemplateId(templateId);
+        request.setVersionIdA(versionIdA);
+        request.setVersionIdB(versionIdB);
+
+        VersionDiffResponse response = impactAnalysisService.diffVersions(request);
+
+        // 不应报告新增或删除节点
+        assertTrue(response.getAddedNodes().isEmpty(),
+                "语义相同的节点不应被报告为新增");
+        assertTrue(response.getRemovedNodes().isEmpty(),
+                "语义相同的节点不应被报告为删除");
+        // 应报告为修改节点（nodeId变更）
+        assertTrue(response.getChangedNodes().stream()
+                        .anyMatch(n -> "node_001".equals(n.getNodeId())
+                                && n.getChangedProperties().contains("nodeId")),
+                "nodeId变更应被报告为节点修改");
+    }
+
+    @Test
+    @DisplayName("版本差异-diff过程不产生多余的SIMULATION_RUN审计日志")
+    void testDiffVersions_NoExtraSimulationRunAuditLogs() {
+        String processDefV1 = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "end"}
+                ]
+            }
+            """;
+
+        Long templateId = createAndPublishTemplate(processDefV1);
+        List<WfTemplateVersion> versions = templateService.listVersions(templateId);
+        Long versionIdA = versions.get(0).getId();
+
+        String processDefV2 = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "部门主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "end"}
+                ]
+            }
+            """;
+
+        publishNewVersion(templateId, processDefV2);
+        versions = templateService.listVersions(templateId);
+        Long versionIdB = versions.get(0).getId();
+
+        long simRunLogsBefore = auditLogMapper.selectCount(
+                new LambdaQueryWrapper<WfAuditLog>()
+                        .eq(WfAuditLog::getOperationType, "SIMULATION_RUN"));
+
+        VersionDiffRequest request = new VersionDiffRequest();
+        request.setTemplateId(templateId);
+        request.setVersionIdA(versionIdA);
+        request.setVersionIdB(versionIdB);
+        request.setTestFormDataSets(List.of(
+                Map.of("amount", "3000"),
+                Map.of("amount", "10000")
+        ));
+        request.setSimulatedInitiatorId(1L);
+
+        impactAnalysisService.diffVersions(request);
+
+        long simRunLogsAfter = auditLogMapper.selectCount(
+                new LambdaQueryWrapper<WfAuditLog>()
+                        .eq(WfAuditLog::getOperationType, "SIMULATION_RUN"));
+
+        assertEquals(simRunLogsBefore, simRunLogsAfter,
+                "版本差异分析中的模拟运行不应产生SIMULATION_RUN审计日志");
     }
 
     // ========== 辅助方法 ==========

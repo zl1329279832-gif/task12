@@ -202,4 +202,107 @@ class ConditionEvaluatorTest {
         condition = "{\"field\":\"status\",\"operator\":\"NEQ\",\"value\":\"INACTIVE\"}";
         assertTrue(evaluator.evaluate(condition, formData));
     }
+
+    // ========== Boolean 类型测试 ==========
+
+    @Test
+    void testBooleanCondition_EQ() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("urgent", true);
+
+        String condition = "{\"field\":\"urgent\",\"operator\":\"EQ\",\"value\":\"true\"}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "Boolean true 应与字符串 'true' 匹配");
+
+        formData.put("urgent", false);
+        assertFalse(evaluator.evaluate(condition, formData));
+    }
+
+    @Test
+    void testBooleanCondition_StringBoolean() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("urgent", "yes");
+
+        String condition = "{\"field\":\"urgent\",\"operator\":\"EQ\",\"value\":\"true\"}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "'yes' 应被识别为 Boolean true");
+
+        formData.put("urgent", "no");
+        assertFalse(evaluator.evaluate(condition, formData),
+                "'no' 应被识别为 Boolean false");
+    }
+
+    // ========== Date 类型测试 ==========
+
+    @Test
+    void testDateCondition_GT() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("applyDate", "2024-06-15");
+
+        String condition = "{\"field\":\"applyDate\",\"operator\":\"GT\",\"value\":\"2024-06-01\"}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "2024-06-15 应大于 2024-06-01");
+
+        formData.put("applyDate", "2024-05-20");
+        assertFalse(evaluator.evaluate(condition, formData),
+                "2024-05-20 不应大于 2024-06-01");
+    }
+
+    // ========== IN/NOT_IN 数值比较测试 ==========
+
+    @Test
+    void testIN_NumericValues() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("amount", 5000);
+
+        String condition = "{\"field\":\"amount\",\"operator\":\"IN\",\"value\":[\"3000\",\"5000\",\"10000\"]}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "数值 5000 应在包含 '5000' 的数组中被找到");
+
+        formData.put("amount", 7000);
+        assertFalse(evaluator.evaluate(condition, formData),
+                "数值 7000 不应在数组中");
+    }
+
+    @Test
+    void testIN_NumericValues_DoubleVsInt() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("amount", 5000.0);
+
+        String condition = "{\"field\":\"amount\",\"operator\":\"IN\",\"value\":[\"3000\",\"5000\",\"10000\"]}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "数值 5000.0 应与数组中的 '5000' 匹配（数值比较）");
+    }
+
+    // ========== evaluateWithDetail 错误定位测试 ==========
+
+    @Test
+    void testEvaluateWithDetail_FieldNotFound() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("other", 1000);
+
+        String condition = "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}";
+        ConditionEvaluator.EvaluationResult result = evaluator.evaluateWithDetail(condition, formData);
+
+        assertFalse(result.isMatched());
+        assertEquals("amount", result.getFailureField());
+        assertEquals("GT", result.getFailureOperator());
+        assertNotNull(result.getFailureReason());
+        assertTrue(result.getFailureReason().contains("不存在"));
+    }
+
+    @Test
+    void testEvaluateWithDetail_ConditionNotMatched() {
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("amount", 3000);
+
+        String condition = "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}";
+        ConditionEvaluator.EvaluationResult result = evaluator.evaluateWithDetail(condition, formData);
+
+        assertFalse(result.isMatched());
+        assertEquals("amount", result.getFailureField());
+        assertEquals("GT", result.getFailureOperator());
+        assertEquals(3000, result.getFailureFieldValue());
+        assertEquals("5000", result.getFailureCondValue());
+    }
 }

@@ -7,7 +7,9 @@ import com.example.workflow.domain.entity.WfTemplateVersion;
 import com.example.workflow.dto.request.SaveTemplateRequest;
 import com.example.workflow.dto.simulation.*;
 import com.example.workflow.mapper.WfAuditLogMapper;
+import com.example.workflow.mapper.WfFormDataMapper;
 import com.example.workflow.mapper.WfInstanceMapper;
+import com.example.workflow.mapper.WfTaskMapper;
 import com.example.workflow.service.impl.TemplateServiceImpl;
 import com.example.workflow.service.simulation.GraphBuilder;
 import com.example.workflow.service.simulation.ProcessGraph;
@@ -38,6 +40,12 @@ class ProcessSimulationServiceTest {
 
     @Autowired
     private WfInstanceMapper instanceMapper;
+
+    @Autowired
+    private WfTaskMapper taskMapper;
+
+    @Autowired
+    private WfFormDataMapper formDataMapper;
 
     @Autowired
     private WfAuditLogMapper auditLogMapper;
@@ -535,6 +543,157 @@ class ProcessSimulationServiceTest {
         assertEquals(2, managerTargets.size(), "manager节点应有2个不同的下一节点");
         assertTrue(managerTargets.contains("finance"));
         assertTrue(managerTargets.contains("end"));
+    }
+
+    // ========== 模拟隔离测试 ==========
+
+    @Test
+    @DisplayName("模拟不落库-不创建真实实例、任务和表单数据")
+    void testSimulate_NoRealInstanceOrTaskOrFormDataCreated() {
+        String processDef = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "finance", "name": "财务审批", "type": "APPROVAL",
+                     "approvalType": "COUNTERSIGN",
+                     "approver": {"type": "SPECIFIED", "value": "3,4"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "finance"},
+                    {"source": "finance", "target": "end"}
+                ]
+            }
+            """;
+
+        Long templateId = createAndPublishTemplate(processDef);
+
+        long instanceCountBefore = instanceMapper.selectCount(new LambdaQueryWrapper<>());
+        long taskCountBefore = taskMapper.selectCount(new LambdaQueryWrapper<>());
+        long formDataCountBefore = formDataMapper.selectCount(new LambdaQueryWrapper<>());
+
+        SimulationRequest request = new SimulationRequest();
+        request.setTemplateId(templateId);
+        request.setFormData(Map.of("amount", "8000"));
+        request.setSimulatedInitiatorId(1L);
+        request.setSimulatedInitiatorDeptId(2L);
+
+        simulationService.simulate(request);
+
+        long instanceCountAfter = instanceMapper.selectCount(new LambdaQueryWrapper<>());
+        long taskCountAfter = taskMapper.selectCount(new LambdaQueryWrapper<>());
+        long formDataCountAfter = formDataMapper.selectCount(new LambdaQueryWrapper<>());
+
+        assertEquals(instanceCountBefore, instanceCountAfter, "模拟不应创建真实流程实例");
+        assertEquals(taskCountBefore, taskCountAfter, "模拟不应创建真实任务");
+        assertEquals(formDataCountBefore, formDataCountAfter, "模拟不应创建真实表单数据");
+    }
+
+    @Test
+    @DisplayName("批量模拟-各运行之间互不污染")
+    void testBatchSimulate_RunsAreIndependent() {
+        String processDef = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "finance", "name": "财务审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "3"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "finance",
+                     "condition": "{\\"field\\":\\"amount\\",\\"operator\\":\\"GTE\\",\\"value\\":\\"5000\\"}",
+                     "priority": 1},
+                    {"source": "manager", "target": "end",
+                     "condition": null, "priority": 2},
+                    {"source": "finance", "target": "end"}
+                ]
+            }
+            """;
+
+        Long templateId = createAndPublishTemplate(processDef);
+
+        BatchSimulationRequest request = new BatchSimulationRequest();
+        request.setTemplateId(templateId);
+        request.setFormDataSets(List.of(
+                Map.of("amount", "3000"),
+                Map.of("amount", "10000")
+        ));
+        request.setSimulatedInitiatorId(1L);
+
+        BatchSimulationResponse response = simulationService.batchSimulate(request);
+
+        SimulationResponse run1 = response.getResults().get(0);
+        SimulationResponse run2 = response.getResults().get(1);
+
+        // run1 (amount=3000) 不应包含 finance 节点
+        assertFalse(run1.getNodeResults().stream()
+                        .anyMatch(n -> "finance".equals(n.getNodeId())),
+                "amount=3000 不应走 finance 节点");
+        // run2 (amount=10000) 应包含 finance 节点
+        assertTrue(run2.getNodeResults().stream()
+                        .anyMatch(n -> "finance".equals(n.getNodeId())),
+                "amount=10000 应走 finance 节点");
+
+        // 两次运行使用相同的版本ID
+        assertEquals(run1.getTemplateVersionId(), run2.getTemplateVersionId(),
+                "批量模拟中所有运行应使用相同的模板版本");
+
+        // 验证各自的路径是独立的
+        List<String> path1 = run1.getNodeResults().stream()
+                .map(NodeSimulationResult::getNodeId).toList();
+        List<String> path2 = run2.getNodeResults().stream()
+                .map(NodeSimulationResult::getNodeId).toList();
+        assertNotEquals(path1, path2, "不同表单数据应产生不同路径");
+    }
+
+    @Test
+    @DisplayName("批量模拟-版本在模拟期间不漂移")
+    void testBatchSimulate_VersionLockedDuringBatch() {
+        String processDef = """
+            {
+                "nodes": [
+                    {"id": "start", "name": "开始", "type": "START"},
+                    {"id": "manager", "name": "主管审批", "type": "APPROVAL",
+                     "approvalType": "OR_SIGN",
+                     "approver": {"type": "SPECIFIED", "value": "2"}},
+                    {"id": "end", "name": "结束", "type": "END"}
+                ],
+                "edges": [
+                    {"source": "start", "target": "manager"},
+                    {"source": "manager", "target": "end"}
+                ]
+            }
+            """;
+
+        Long templateId = createAndPublishTemplate(processDef);
+
+        BatchSimulationRequest request = new BatchSimulationRequest();
+        request.setTemplateId(templateId);
+        request.setFormDataSets(List.of(
+                Map.of("amount", "3000"),
+                Map.of("amount", "5000"),
+                Map.of("amount", "10000")
+        ));
+        request.setSimulatedInitiatorId(1L);
+
+        BatchSimulationResponse response = simulationService.batchSimulate(request);
+
+        Long expectedVersionId = response.getTemplateVersionId();
+        assertNotNull(expectedVersionId);
+        for (SimulationResponse result : response.getResults()) {
+            assertEquals(expectedVersionId, result.getTemplateVersionId(),
+                    "批量模拟中所有运行应使用批次开始时锁定的版本");
+        }
     }
 
     // ========== 辅助方法 ==========
