@@ -1,3 +1,5 @@
-com\example\workflow\ConditionEvaluatorTest.class
-com\example\workflow\TemplateVersionIsolationTest.class
 com\example\workflow\WorkflowEngineTest.class
+com\example\workflow\ConditionEvaluatorTest.class
+com\example\workflow\ProcessSimulationServiceTest.class
+com\example\workflow\TemplateVersionIsolationTest.class
+com\example\workflow\ProcessImpactAnalysisServiceTest.class
