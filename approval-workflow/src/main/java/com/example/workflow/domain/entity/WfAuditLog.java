@@ -18,6 +18,9 @@ public class WfAuditLog extends BaseEntity {
     /** 模板ID */
     private Long templateId;
 
+    /** 冻结的模板版本ID */
+    private Long templateVersionId;
+
     /** 操作人ID */
     private Long operatorId;
 

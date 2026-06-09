@@ -73,7 +73,7 @@ class WorkflowEngineTest {
             """;
 
         // 创建并发布模板
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_1", processDefinition);
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();
@@ -149,7 +149,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_2", processDefinition);
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();
@@ -227,7 +227,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_3", processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
         request.setTemplateCode("PURCHASE_TEST_3");
@@ -275,7 +275,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_4", processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
         request.setTemplateCode("PURCHASE_TEST_4");
@@ -327,7 +327,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_5", processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
         request.setTemplateCode("PURCHASE_TEST_5");
@@ -393,7 +393,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinition);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_7", processDefinition);
 
         StartProcessRequest request = new StartProcessRequest();
         request.setTemplateCode("PURCHASE_TEST_7");
@@ -444,7 +444,7 @@ class WorkflowEngineTest {
             }
             """;
 
-        Long templateId = createAndPublishTemplate(processDefinitionV1);
+        Long templateId = createAndPublishTemplateWithCode("PURCHASE_TEST_8", processDefinitionV1);
 
         // 发起流程
         StartProcessRequest request = new StartProcessRequest();

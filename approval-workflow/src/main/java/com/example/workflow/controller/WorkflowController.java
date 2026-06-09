@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.workflow.domain.entity.WfInstance;
 import com.example.workflow.domain.entity.WfTask;
 import com.example.workflow.dto.request.ApproveRequest;
+import com.example.workflow.dto.request.ResubmitRequest;
 import com.example.workflow.dto.request.StartProcessRequest;
 import com.example.workflow.dto.response.ApiResult;
 import com.example.workflow.dto.response.InstanceDetail;
@@ -34,11 +35,20 @@ public class WorkflowController {
     }
 
     /**
-     * 审批操作（通过/驳回/转交/撤回）
+     * 审批操作（通过/驳回/转交/撤回/加签）
      */
     @PostMapping("/approve")
     public ApiResult<Void> approve(@Valid @RequestBody ApproveRequest request) {
         workflowEngine.approve(request);
+        return ApiResult.success();
+    }
+
+    /**
+     * 撤回后重新提交
+     */
+    @PostMapping("/resubmit")
+    public ApiResult<Void> resubmitProcess(@Valid @RequestBody ResubmitRequest request) {
+        workflowEngine.resubmitProcess(request);
         return ApiResult.success();
     }
 

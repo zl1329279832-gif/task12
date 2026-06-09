@@ -131,6 +131,7 @@ CREATE TABLE IF NOT EXISTS wf_audit_log (
     id              BIGINT AUTO_INCREMENT PRIMARY KEY,
     instance_id     BIGINT,
     template_id     BIGINT,
+    template_version_id BIGINT,
     operator_id     BIGINT       NOT NULL,
     operator_name   VARCHAR(64),
     operation_type  VARCHAR(32)  NOT NULL,

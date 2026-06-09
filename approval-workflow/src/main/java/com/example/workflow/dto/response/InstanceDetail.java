@@ -18,6 +18,9 @@ public class InstanceDetail {
     private String templateCode;
     private String templateName;
     private Integer templateVersion;
+    private String formConfig;
+    private String processDefinition;
+    private String formDataSnapshot;
     private String status;
     private String currentNodeId;
     private String currentNodeName;

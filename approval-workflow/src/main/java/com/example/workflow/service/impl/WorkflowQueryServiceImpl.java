@@ -59,7 +59,10 @@ public class WorkflowQueryServiceImpl {
         WfTemplateVersion version = versionMapper.selectById(instance.getTemplateVersionId());
         if (version != null) {
             detail.setTemplateVersion(version.getVersion());
+            detail.setFormConfig(version.getFormConfig());
+            detail.setProcessDefinition(version.getProcessDefinition());
         }
+        detail.setFormDataSnapshot(instance.getFormDataSnapshot());
 
         // 查询表单数据
         List<WfFormData> formDataList = formDataMapper.selectList(

@@ -15,7 +15,9 @@ public enum ActionType {
     DELEGATE("DELEGATE", "转交"),
     WITHDRAW("WITHDRAW", "撤回"),
     CANCEL("CANCEL", "取消"),
-    TIMEOUT("TIMEOUT", "超时");
+    TIMEOUT("TIMEOUT", "超时"),
+    ADD_SIGN("ADD_SIGN", "加签"),
+    RESUBMIT("RESUBMIT", "重新提交");
 
     private final String code;
     private final String desc;

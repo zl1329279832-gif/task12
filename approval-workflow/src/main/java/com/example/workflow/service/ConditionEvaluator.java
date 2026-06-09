@@ -79,9 +79,10 @@ public class ConditionEvaluator {
     private boolean compare(Object fieldValue, String operator, JsonNode valueNode) {
         ConditionOperator op = ConditionOperator.valueOf(operator);
 
-        // 数字比较
-        if (fieldValue instanceof Number) {
-            BigDecimal fieldNum = new BigDecimal(fieldValue.toString());
+        // 尝试数字比较（表单值通常是字符串，也需要尝试解析为数字）
+        String fieldStr = fieldValue.toString();
+        try {
+            BigDecimal fieldNum = new BigDecimal(fieldStr);
             BigDecimal condNum = new BigDecimal(valueNode.asText());
 
             return switch (op) {
@@ -93,10 +94,11 @@ public class ConditionEvaluator {
                 case NEQ -> fieldNum.compareTo(condNum) != 0;
                 default -> false;
             };
+        } catch (NumberFormatException e) {
+            // 非数字，走字符串比较
         }
 
         // 字符串比较
-        String fieldStr = fieldValue.toString();
         String condStr = valueNode.asText();
 
         return switch (op) {

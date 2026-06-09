@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * 审批操作请求
  */
@@ -17,7 +19,7 @@ public class ApproveRequest {
     private Long approverId;
 
     @NotBlank(message = "操作类型不能为空")
-    private String actionType; // APPROVE / REJECT / DELEGATE / WITHDRAW
+    private String actionType; // APPROVE / REJECT / DELEGATE / WITHDRAW / ADD_SIGN
 
     private String comment;
 
@@ -26,4 +28,7 @@ public class ApproveRequest {
 
     /** 驳回到指定节点ID */
     private String targetNodeId;
+
+    /** 加签人员ID列表 */
+    private List<Long> addSignUserIds;
 }

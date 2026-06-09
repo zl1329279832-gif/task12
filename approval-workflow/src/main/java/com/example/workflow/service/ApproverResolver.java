@@ -51,7 +51,7 @@ public class ApproverResolver {
      * 根据角色解析审批人
      */
     private List<Long> resolveByRole(String roleName) {
-        String sql = "SELECT id FROM sys_user WHERE roles LIKE ? AND deleted = 0";
+        String sql = "SELECT id FROM sys_user WHERE roles LIKE ?";
         return jdbcTemplate.queryForList(sql, Long.class, "%" + roleName + "%");
     }
 
@@ -64,7 +64,7 @@ public class ApproverResolver {
             return Collections.emptyList();
         }
 
-        String sql = "SELECT leader_id FROM sys_dept WHERE id = ? AND deleted = 0";
+        String sql = "SELECT leader_id FROM sys_dept WHERE id = ?";
         List<Long> leaders = jdbcTemplate.queryForList(sql, Long.class, deptId);
         return leaders.isEmpty() ? Collections.emptyList() : leaders;
     }
@@ -73,7 +73,7 @@ public class ApproverResolver {
      * 解析发起人上级
      */
     private List<Long> resolveSuperior(Long initiatorId) {
-        String sql = "SELECT superior_id FROM sys_user WHERE id = ? AND deleted = 0";
+        String sql = "SELECT superior_id FROM sys_user WHERE id = ?";
         List<Long> superiors = jdbcTemplate.queryForList(sql, Long.class, initiatorId);
 
         if (superiors.isEmpty() || superiors.get(0) == null) {
@@ -110,5 +110,13 @@ public class ApproverResolver {
         }
 
         return resolveSpecified(value.toString());
+    }
+
+    /**
+     * 查询用户的直属上级ID
+     */
+    public Long findSuperiorId(Long userId) {
+        List<Long> superiors = resolveSuperior(userId);
+        return superiors.isEmpty() ? null : superiors.get(0);
     }
 }
