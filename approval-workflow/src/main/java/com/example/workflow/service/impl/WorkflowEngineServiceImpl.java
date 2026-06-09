@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,6 +44,9 @@ public class WorkflowEngineServiceImpl {
     private final ApproverResolver approverResolver;
     private final RedisTemplate<String, Object> redisTemplate;
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Value("${workflow.timeout.default-hours:48}")
+    private long defaultTimeoutHours;
 
     /**
      * 发起流程
@@ -629,7 +633,7 @@ public class WorkflowEngineServiceImpl {
     }
 
     private LocalDateTime calculateTimeoutTime() {
-        return LocalDateTime.now().plusHours(48); // 默认48小时超时
+        return LocalDateTime.now().plusHours(defaultTimeoutHours);
     }
 
     private void cancelPendingTasks(Long instanceId, String nodeId) {

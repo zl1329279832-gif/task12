@@ -199,8 +199,8 @@ public class ProcessImpactAnalysisService {
                 reqB.setSimulatedInitiatorId(request.getSimulatedInitiatorId());
                 reqB.setSimulatedInitiatorDeptId(request.getSimulatedInitiatorDeptId());
 
-                SimulationResponse resultA = simulationService.simulate(reqA);
-                SimulationResponse resultB = simulationService.simulate(reqB);
+                SimulationResponse resultA = simulationService.simulateInternal(reqA);
+                SimulationResponse resultB = simulationService.simulateInternal(reqB);
 
                 List<String> pathA = extractPath(resultA);
                 List<String> pathB = extractPath(resultB);

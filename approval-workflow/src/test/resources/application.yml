@@ -36,3 +36,8 @@ mybatis-plus:
 logging:
   level:
     com.example.workflow: debug
+
+# 审批流配置
+workflow:
+  timeout:
+    default-hours: 48

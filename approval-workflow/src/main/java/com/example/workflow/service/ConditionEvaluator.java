@@ -79,6 +79,23 @@ public class ConditionEvaluator {
     private boolean compare(Object fieldValue, String operator, JsonNode valueNode) {
         ConditionOperator op = ConditionOperator.valueOf(operator);
 
+        // IN/NOT_IN: 必须在asText()之前处理数组节点（ArrayNode.asText()返回空字符串）
+        if (op == ConditionOperator.IN || op == ConditionOperator.NOT_IN) {
+            String fieldStr = fieldValue.toString();
+            if (valueNode.isArray()) {
+                boolean found = false;
+                for (JsonNode item : valueNode) {
+                    if (fieldStr.equals(item.asText())) {
+                        found = true;
+                        break;
+                    }
+                }
+                return op == ConditionOperator.IN ? found : !found;
+            }
+            // value不是数组时，IN不匹配，NOT_IN匹配
+            return op != ConditionOperator.IN;
+        }
+
         // 尝试将字段值解析为数字（处理数据库中存储为字符串的数字值）
         BigDecimal fieldNum = toBigDecimal(fieldValue);
         BigDecimal condNum = toBigDecimal(valueNode.asText());
@@ -102,32 +119,6 @@ public class ConditionEvaluator {
         return switch (op) {
             case EQ -> fieldStr.equals(condStr);
             case NEQ -> !fieldStr.equals(condStr);
-            case IN -> {
-                if (valueNode.isArray()) {
-                    boolean found = false;
-                    for (JsonNode item : valueNode) {
-                        if (fieldStr.equals(item.asText())) {
-                            found = true;
-                            break;
-                        }
-                    }
-                    yield found;
-                }
-                yield false;
-            }
-            case NOT_IN -> {
-                if (valueNode.isArray()) {
-                    boolean found = false;
-                    for (JsonNode item : valueNode) {
-                        if (fieldStr.equals(item.asText())) {
-                            found = true;
-                            break;
-                        }
-                    }
-                    yield !found;
-                }
-                yield true;
-            }
             default -> false;
         };
     }

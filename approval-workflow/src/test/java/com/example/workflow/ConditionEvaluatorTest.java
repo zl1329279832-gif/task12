@@ -202,4 +202,60 @@ class ConditionEvaluatorTest {
         condition = "{\"field\":\"status\",\"operator\":\"NEQ\",\"value\":\"INACTIVE\"}";
         assertTrue(evaluator.evaluate(condition, formData));
     }
+
+    @Test
+    void testInCondition_NumericArray() {
+        // IN条件与数值型字符串数组
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("deptId", "2");
+
+        String condition = "{\"field\":\"deptId\",\"operator\":\"IN\",\"value\":[\"1\",\"2\",\"3\"]}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "deptId=2应在[1,2,3]中匹配到");
+
+        formData.put("deptId", "5");
+        assertFalse(evaluator.evaluate(condition, formData),
+                "deptId=5不应在[1,2,3]中");
+    }
+
+    @Test
+    void testNotInCondition() {
+        // NOT_IN条件
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("status", "CANCELLED");
+
+        String condition = "{\"field\":\"status\",\"operator\":\"NOT_IN\",\"value\":[\"CANCELLED\",\"TERMINATED\"]}";
+        assertFalse(evaluator.evaluate(condition, formData),
+                "status=CANCELLED在排除列表中，NOT_IN应为false");
+
+        formData.put("status", "RUNNING");
+        assertTrue(evaluator.evaluate(condition, formData),
+                "status=RUNNING不在排除列表中，NOT_IN应为true");
+    }
+
+    @Test
+    void testBooleanValue_EQ() {
+        // Boolean类型字段值
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("urgent", true);
+
+        String condition = "{\"field\":\"urgent\",\"operator\":\"EQ\",\"value\":\"true\"}";
+        assertTrue(evaluator.evaluate(condition, formData),
+                "Boolean true应与字符串'true'匹配");
+
+        formData.put("urgent", false);
+        assertFalse(evaluator.evaluate(condition, formData),
+                "Boolean false不应与字符串'true'匹配");
+    }
+
+    @Test
+    void testInCondition_EmptyArray() {
+        // IN条件与空数组
+        Map<String, Object> formData = new HashMap<>();
+        formData.put("status", "ACTIVE");
+
+        String condition = "{\"field\":\"status\",\"operator\":\"IN\",\"value\":[]}";
+        assertFalse(evaluator.evaluate(condition, formData),
+                "空数组中无匹配项，IN应为false");
+    }
 }

@@ -39,14 +39,34 @@ public class ProcessSimulationService {
     private static final long DEFAULT_TIMEOUT_HOURS = 48;
 
     /**
-     * 单条模拟
+     * 单条模拟（含审计日志）
      */
     public SimulationResponse simulate(SimulationRequest request) {
+        SimulationResponse response = simulateInternal(request);
+
+        // 审计日志（仅外部直接调用时写入，批量/差异分析内部调用不写）
+        try {
+            WfTemplateVersion version = versionMapper.selectById(response.getTemplateVersionId());
+            WfTemplate template = templateMapper.selectById(request.getTemplateId());
+            saveSimulationAuditLog(request, version, template,
+                    response.getNodeResults(), response.getErrors(), response.getSimulationTimeMs());
+        } catch (Exception e) {
+            log.warn("模拟审计日志写入失败", e);
+        }
+
+        return response;
+    }
+
+    /**
+     * 内部模拟（不落库，不写审计日志）
+     * 仅读取指定模板版本快照，不创建或更新任何真实实例、任务、表单数据
+     * 供 batchSimulate() 和 diffVersions() 复用，避免批量审计日志污染
+     */
+    SimulationResponse simulateInternal(SimulationRequest request) {
         long startTime = System.currentTimeMillis();
 
-        // 1. 解析模板版本
+        // 1. 解析模板版本（只读快照）
         WfTemplateVersion version = resolveVersion(request.getTemplateId(), request.getTemplateVersionId());
-        WfTemplate template = templateMapper.selectById(request.getTemplateId());
 
         // 2. 构建图
         ProcessGraph graph = graphBuilder.build(version.getProcessDefinition());
@@ -71,7 +91,7 @@ public class ProcessSimulationService {
         // 4. 查找START节点
         Optional<ProcessGraph.GraphNode> startOpt = graph.findNodeByType("START");
         if (startOpt.isEmpty()) {
-            return buildErrorResponse(request, version, template, errors, warnings, startTime);
+            return buildErrorResponse(request, version, errors, warnings, startTime);
         }
 
         // 5. 遍历图
@@ -183,9 +203,6 @@ public class ProcessSimulationService {
             }
         }
 
-        // 7. 审计日志
-        saveSimulationAuditLog(request, version, template, nodeResults, errors, startTime);
-
         return SimulationResponse.builder()
                 .templateId(request.getTemplateId())
                 .templateVersionId(version.getId())
@@ -217,7 +234,7 @@ public class ProcessSimulationService {
             singleReq.setSimulatedInitiatorDeptId(request.getSimulatedInitiatorDeptId());
 
             try {
-                results.add(simulate(singleReq));
+                results.add(simulateInternal(singleReq));
             } catch (Exception e) {
                 log.error("批量模拟中单条失败", e);
                 results.add(SimulationResponse.builder()
@@ -577,7 +594,7 @@ public class ProcessSimulationService {
     }
 
     private SimulationResponse buildErrorResponse(SimulationRequest request, WfTemplateVersion version,
-                                                   WfTemplate template, List<SimulationError> errors,
+                                                   List<SimulationError> errors,
                                                    List<SimulationError> warnings, long startTime) {
         return SimulationResponse.builder()
                 .templateId(request.getTemplateId())
