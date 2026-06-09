@@ -1,3 +1,6 @@
+com\example\workflow\WorkflowEngineTest.class
 com\example\workflow\ConditionEvaluatorTest.class
 com\example\workflow\TemplateVersionIsolationTest.class
-com\example\workflow\WorkflowEngineTest.class
+com\example\workflow\ProcessSimulationIntegrationTest.class
+com\example\workflow\VersionDiffTest.class
+com\example\workflow\ProcessSimulationTest.class

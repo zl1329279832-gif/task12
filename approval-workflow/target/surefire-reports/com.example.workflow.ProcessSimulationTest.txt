@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.workflow.ProcessSimulationTest
+-------------------------------------------------------------------------------
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.080 s -- in com.example.workflow.ProcessSimulationTest

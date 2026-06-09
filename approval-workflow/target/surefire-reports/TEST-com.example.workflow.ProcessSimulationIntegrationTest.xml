@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.workflow.ProcessSimulationIntegrationTest" time="8.305" tests="7" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow\target\test-classes;C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow\target\classes;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.0\spring-boot-starter-web-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.0\spring-boot-starter-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot\3.2.0\spring-boot-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.0\spring-boot-starter-logging-3.2.0.jar;C:\Users\13292\.m2\repository\ch\qos\logback\logback-classic\1.4.11\logback-classic-1.4.11.jar;C:\Users\13292\.m2\repository\ch\qos\logback\logback-core\1.4.11\logback-core-1.4.11.jar;C:\Users\13292\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\13292\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\13292\.m2\repository\org\slf4j\jul-to-slf4j\2.0.9\jul-to-slf4j-2.0.9.jar;C:\Users\13292\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\13292\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.0\spring-boot-starter-json-3.2.0.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.3\jackson-datatype-jdk8-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.3\jackson-module-parameter-names-2.15.3.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.0\spring-boot-starter-tomcat-3.2.0.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.16\tomcat-embed-core-10.1.16.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.16\tomcat-embed-websocket-10.1.16.jar;C:\Users\13292\.m2\repository\org\springframework\spring-web\6.1.1\spring-web-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-beans\6.1.1\spring-beans-6.1.1.jar;C:\Users\13292\.m2\repository\io\micrometer\micrometer-observation\1.12.0\micrometer-observation-1.12.0.jar;C:\Users\13292\.m2\repository\io\micrometer\micrometer-commons\1.12.0\micrometer-commons-1.12.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-webmvc\6.1.1\spring-webmvc-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-context\6.1.1\spring-context-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-expression\6.1.1\spring-expression-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\3.2.0\spring-boot-starter-data-redis-3.2.0.jar;C:\Users\13292\.m2\repository\io\lettuce\lettuce-core\6.3.0.RELEASE\lettuce-core-6.3.0.RELEASE.jar;C:\Users\13292\.m2\repository\io\netty\netty-common\4.1.101.Final\netty-common-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-handler\4.1.101.Final\netty-handler-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-resolver\4.1.101.Final\netty-resolver-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-buffer\4.1.101.Final\netty-buffer-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.101.Final\netty-transport-native-unix-common-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-codec\4.1.101.Final\netty-codec-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-transport\4.1.101.Final\netty-transport-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\projectreactor\reactor-core\3.6.0\reactor-core-3.6.0.jar;C:\Users\13292\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-redis\3.2.0\spring-data-redis-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-keyvalue\3.2.0\spring-data-keyvalue-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-commons\3.2.0\spring-data-commons-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-tx\6.1.1\spring-tx-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-oxm\6.1.1\spring-oxm-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-context-support\6.1.1\spring-context-support-6.1.1.jar;C:\Users\13292\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.2.0\spring-boot-starter-validation-3.2.0.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.16\tomcat-embed-el-10.1.16.jar;C:\Users\13292\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\13292\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\13292\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\13292\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.2.0\spring-boot-starter-aop-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-aop\6.1.1\spring-aop-6.1.1.jar;C:\Users\13292\.m2\repository\org\aspectj\aspectjweaver\1.9.20.1\aspectjweaver-1.9.20.1.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.7\mybatis-plus-spring-boot3-starter-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus\3.5.7\mybatis-plus-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-core\3.5.7\mybatis-plus-core-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-annotation\3.5.7\mybatis-plus-annotation-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-extension\3.5.7\mybatis-plus-extension-3.5.7.jar;C:\Users\13292\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\13292\.m2\repository\com\github\jsqlparser\jsqlparser\4.9\jsqlparser-4.9.jar;C:\Users\13292\.m2\repository\org\mybatis\mybatis-spring\3.0.3\mybatis-spring-3.0.3.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.7\mybatis-plus-spring-boot-autoconfigure-3.5.7.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.0\spring-boot-autoconfigure-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.0\spring-boot-starter-jdbc-3.2.0.jar;C:\Users\13292\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-jdbc\6.1.1\spring-jdbc-6.1.1.jar;C:\Users\13292\.m2\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;C:\Users\13292\.m2\repository\org\projectlombok\lombok\1.18.30\lombok-1.18.30.jar;C:\Users\13292\.m2\repository\cn\hutool\hutool-all\5.8.25\hutool-all-5.8.25.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.3\jackson-databind-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.3\jackson-annotations-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.3\jackson-core-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.3\jackson-datatype-jsr310-2.15.3.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.0\spring-boot-starter-test-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-test\3.2.0\spring-boot-test-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.0\spring-boot-test-autoconfigure-3.2.0.jar;C:\Users\13292\.m2\repository\com\jayway\jsonpath\json-path\2.8.0\json-path-2.8.0.jar;C:\Users\13292\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.1\jakarta.xml.bind-api-4.0.1.jar;C:\Users\13292\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.2\jakarta.activation-api-2.1.2.jar;C:\Users\13292\.m2\repository\net\minidev\json-smart\2.5.0\json-smart-2.5.0.jar;C:\Users\13292\.m2\repository\net\minidev\accessors-smart\2.5.0\accessors-smart-2.5.0.jar;C:\Users\13292\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\13292\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\13292\.m2\repository\net\bytebuddy\byte-buddy\1.14.10\byte-buddy-1.14.10.jar;C:\Users\13292\.m2\repository\org\awaitility\awaitility\4.2.0\awaitility-4.2.0.jar;C:\Users\13292\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.1\junit-jupiter-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.1\junit-jupiter-api-5.10.1.jar;C:\Users\13292\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\13292\.m2\repository\org\junit\platform\junit-platform-commons\1.10.1\junit-platform-commons-1.10.1.jar;C:\Users\13292\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.1\junit-jupiter-params-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.1\junit-jupiter-engine-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\platform\junit-platform-engine\1.10.1\junit-platform-engine-1.10.1.jar;C:\Users\13292\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\13292\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.10\byte-buddy-agent-1.14.10.jar;C:\Users\13292\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\13292\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\13292\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\13292\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-core\6.1.1\spring-core-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-jcl\6.1.1\spring-jcl-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-test\6.1.1\spring-test-6.1.1.jar;C:\Users\13292\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;C:\Users\13292\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="GMT+08:00"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\Users\13292\.jdks\ms-17.0.19\bin"/>
+    <property name="sun.java.command" value="C:\Users\13292\AppData\Local\Temp\surefire8441487136861945422\surefirebooter-20260609161605582_3.jar C:\Users\13292\AppData\Local\Temp\surefire8441487136861945422 2026-06-09T16-16-05_250-jvmRun1 surefire-20260609161605582_1tmp surefire_0-20260609161605582_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow\target\test-classes;C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow\target\classes;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.0\spring-boot-starter-web-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.0\spring-boot-starter-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot\3.2.0\spring-boot-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.0\spring-boot-starter-logging-3.2.0.jar;C:\Users\13292\.m2\repository\ch\qos\logback\logback-classic\1.4.11\logback-classic-1.4.11.jar;C:\Users\13292\.m2\repository\ch\qos\logback\logback-core\1.4.11\logback-core-1.4.11.jar;C:\Users\13292\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\13292\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\13292\.m2\repository\org\slf4j\jul-to-slf4j\2.0.9\jul-to-slf4j-2.0.9.jar;C:\Users\13292\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\13292\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.0\spring-boot-starter-json-3.2.0.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.3\jackson-datatype-jdk8-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.3\jackson-module-parameter-names-2.15.3.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.0\spring-boot-starter-tomcat-3.2.0.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.16\tomcat-embed-core-10.1.16.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.16\tomcat-embed-websocket-10.1.16.jar;C:\Users\13292\.m2\repository\org\springframework\spring-web\6.1.1\spring-web-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-beans\6.1.1\spring-beans-6.1.1.jar;C:\Users\13292\.m2\repository\io\micrometer\micrometer-observation\1.12.0\micrometer-observation-1.12.0.jar;C:\Users\13292\.m2\repository\io\micrometer\micrometer-commons\1.12.0\micrometer-commons-1.12.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-webmvc\6.1.1\spring-webmvc-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-context\6.1.1\spring-context-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-expression\6.1.1\spring-expression-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\3.2.0\spring-boot-starter-data-redis-3.2.0.jar;C:\Users\13292\.m2\repository\io\lettuce\lettuce-core\6.3.0.RELEASE\lettuce-core-6.3.0.RELEASE.jar;C:\Users\13292\.m2\repository\io\netty\netty-common\4.1.101.Final\netty-common-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-handler\4.1.101.Final\netty-handler-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-resolver\4.1.101.Final\netty-resolver-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-buffer\4.1.101.Final\netty-buffer-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.101.Final\netty-transport-native-unix-common-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-codec\4.1.101.Final\netty-codec-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\netty\netty-transport\4.1.101.Final\netty-transport-4.1.101.Final.jar;C:\Users\13292\.m2\repository\io\projectreactor\reactor-core\3.6.0\reactor-core-3.6.0.jar;C:\Users\13292\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-redis\3.2.0\spring-data-redis-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-keyvalue\3.2.0\spring-data-keyvalue-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\data\spring-data-commons\3.2.0\spring-data-commons-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-tx\6.1.1\spring-tx-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-oxm\6.1.1\spring-oxm-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-context-support\6.1.1\spring-context-support-6.1.1.jar;C:\Users\13292\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.2.0\spring-boot-starter-validation-3.2.0.jar;C:\Users\13292\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.16\tomcat-embed-el-10.1.16.jar;C:\Users\13292\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.1.Final\hibernate-validator-8.0.1.Final.jar;C:\Users\13292\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\13292\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\13292\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.2.0\spring-boot-starter-aop-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\spring-aop\6.1.1\spring-aop-6.1.1.jar;C:\Users\13292\.m2\repository\org\aspectj\aspectjweaver\1.9.20.1\aspectjweaver-1.9.20.1.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.7\mybatis-plus-spring-boot3-starter-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus\3.5.7\mybatis-plus-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-core\3.5.7\mybatis-plus-core-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-annotation\3.5.7\mybatis-plus-annotation-3.5.7.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-extension\3.5.7\mybatis-plus-extension-3.5.7.jar;C:\Users\13292\.m2\repository\org\mybatis\mybatis\3.5.16\mybatis-3.5.16.jar;C:\Users\13292\.m2\repository\com\github\jsqlparser\jsqlparser\4.9\jsqlparser-4.9.jar;C:\Users\13292\.m2\repository\org\mybatis\mybatis-spring\3.0.3\mybatis-spring-3.0.3.jar;C:\Users\13292\.m2\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.7\mybatis-plus-spring-boot-autoconfigure-3.5.7.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.0\spring-boot-autoconfigure-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.0\spring-boot-starter-jdbc-3.2.0.jar;C:\Users\13292\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-jdbc\6.1.1\spring-jdbc-6.1.1.jar;C:\Users\13292\.m2\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;C:\Users\13292\.m2\repository\org\projectlombok\lombok\1.18.30\lombok-1.18.30.jar;C:\Users\13292\.m2\repository\cn\hutool\hutool-all\5.8.25\hutool-all-5.8.25.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.3\jackson-databind-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.3\jackson-annotations-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.3\jackson-core-2.15.3.jar;C:\Users\13292\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.3\jackson-datatype-jsr310-2.15.3.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.0\spring-boot-starter-test-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-test\3.2.0\spring-boot-test-3.2.0.jar;C:\Users\13292\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.0\spring-boot-test-autoconfigure-3.2.0.jar;C:\Users\13292\.m2\repository\com\jayway\jsonpath\json-path\2.8.0\json-path-2.8.0.jar;C:\Users\13292\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.1\jakarta.xml.bind-api-4.0.1.jar;C:\Users\13292\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.2\jakarta.activation-api-2.1.2.jar;C:\Users\13292\.m2\repository\net\minidev\json-smart\2.5.0\json-smart-2.5.0.jar;C:\Users\13292\.m2\repository\net\minidev\accessors-smart\2.5.0\accessors-smart-2.5.0.jar;C:\Users\13292\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\13292\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\13292\.m2\repository\net\bytebuddy\byte-buddy\1.14.10\byte-buddy-1.14.10.jar;C:\Users\13292\.m2\repository\org\awaitility\awaitility\4.2.0\awaitility-4.2.0.jar;C:\Users\13292\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.1\junit-jupiter-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.1\junit-jupiter-api-5.10.1.jar;C:\Users\13292\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\13292\.m2\repository\org\junit\platform\junit-platform-commons\1.10.1\junit-platform-commons-1.10.1.jar;C:\Users\13292\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.1\junit-jupiter-params-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.1\junit-jupiter-engine-5.10.1.jar;C:\Users\13292\.m2\repository\org\junit\platform\junit-platform-engine\1.10.1\junit-platform-engine-1.10.1.jar;C:\Users\13292\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\13292\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.10\byte-buddy-agent-1.14.10.jar;C:\Users\13292\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\13292\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\13292\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\13292\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-core\6.1.1\spring-core-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-jcl\6.1.1\spring-jcl-6.1.1.jar;C:\Users\13292\.m2\repository\org\springframework\spring-test\6.1.1\spring-test-6.1.1.jar;C:\Users\13292\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;C:\Users\13292\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\13292"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="C:\Users\13292\.jdks\ms-17.0.19"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="GBK"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\13292\AppData\Local\Temp\surefire8441487136861945422\surefirebooter-20260609161605582_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.19+10-LTS"/>
+    <property name="user.name" value="13292"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="GBK"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-13877129"/>
+    <property name="localRepository" value="C:\Users\13292\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\13292\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="17.0.19"/>
+    <property name="user.dir" value="C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="12128"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="GBK"/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\Users\13292\.jdks\ms-17.0.19\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\13292\bin;C:\Users\13292\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\local\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\13292\bin;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0;C:\windows\System32\OpenSSH;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files\dotnet;C:\Users\13292\AppData\Local\nvm;C:\nvm4w\nodejs;C:\serverPath\apache-maven-3.9.16\bin;C:\Program Files\Git\cmd;C:\Program Files\cursor\resources\app\bin;C:\Users\13292\.jdks\ms-17.0.19\bin;C:\Program Files\Go\bin;C:\Program Files\GitHub CLI;C:\Users\13292\AppData\Local\Programs\Python\Python312\Scripts;C:\Users\13292\AppData\Local\Programs\Python\Python312;C:\Users\13292\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.2\bin;C:\Users\13292\go\bin;C:\Program Files\Git\usr\bin\vendor_perl;C:\Program Files\Git\usr\bin\core_perl;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="17.0.19+10-LTS"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[approval-workflow-test] "/>
+  </properties>
+  <testcase name="testSimulate_RoleApprover" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="2.017">
+    <system-out><![CDATA[16:16:07.663 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.workflow.ProcessSimulationIntegrationTest]: ProcessSimulationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:16:07.839 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.workflow.ApprovalWorkflowApplication for test class com.example.workflow.ProcessSimulationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-06-09T16:16:08.593+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.ProcessSimulationIntegrationTest   : Starting ProcessSimulationIntegrationTest using Java 17.0.19 with PID 12128 (started by 13292 in C:\Users\13292\Desktop\claudel1\reposNew\task12\approval-workflow)
+2026-06-09T16:16:08.594+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.ProcessSimulationIntegrationTest   : Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-06-09T16:16:08.595+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.ProcessSimulationIntegrationTest   : The following 1 profile is active: "test"
+2026-06-09T16:16:09.876+08:00  INFO 12128 --- [approval-workflow-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-09T16:16:09.883+08:00  INFO 12128 --- [approval-workflow-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-09T16:16:09.941+08:00  INFO 12128 --- [approval-workflow-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 0 Redis repository interfaces.
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-06-09T16:16:11.045+08:00  INFO 12128 --- [approval-workflow-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-09T16:16:11.420+08:00  INFO 12128 --- [approval-workflow-test] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-06-09T16:16:11.423+08:00  INFO 12128 --- [approval-workflow-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-09T16:16:13.448+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.ProcessSimulationIntegrationTest   : Started ProcessSimulationIntegrationTest in 5.38 seconds (process running for 7.658)
+2026-06-09T16:16:14.925+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992974910_9843, name=模拟测试模板-SIM_TEST_1780992974910_9843
+2026-06-09T16:16:15.073+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.169+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992974910_9843(String), 模拟测试模板-SIM_TEST_1780992974910_9843(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.061411(LocalDateTime), system(String), 2026-06-09T16:16:15.063530700(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.196+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.225+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.226+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 1(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "finance"},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.225112100(LocalDateTime), system(String), 2026-06-09T16:16:15.225112100(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.227+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.230+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=1
+2026-06-09T16:16:15.232+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.250+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 1(Long)
+2026-06-09T16:16:15.272+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.341+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.343+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 1(Long), DRAFT(String)
+2026-06-09T16:16:15.346+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.352+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.367+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 1(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "finance"},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.225112(LocalDateTime), system(String), 2026-06-09T16:16:15.225112(LocalDateTime), 1(Long)
+2026-06-09T16:16:15.368+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.371+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.373+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992974910_9843(String), 模拟测试模板-SIM_TEST_1780992974910_9843(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.061411(LocalDateTime), system(String), 2026-06-09T16:16:15.063531(LocalDateTime), 1(Long)
+2026-06-09T16:16:15.374+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.374+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=1, version=1
+2026-06-09T16:16:15.377+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.378+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 1(Long)
+2026-06-09T16:16:15.379+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.384+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.387+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 1(Long)
+2026-06-09T16:16:15.390+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.471+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.472+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 1(Long), 1(Long), 6(Long), SIMULATE(String), 流程模拟(String), {"templateVersionId":1,"initiatorId":1,"initiatorDeptId":2,"formData":{"amount":10000},"operatorId":6}(String), system(String), 2026-06-09T16:16:15.470705(LocalDateTime), system(String), 2026-06-09T16:16:15.470705(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.484+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testBatchSimulate_OneFailsOthersContinue" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.064">
+    <system-out><![CDATA[2026-06-09T16:16:15.497+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975496_2377, name=模拟测试模板-SIM_TEST_1780992975496_2377
+2026-06-09T16:16:15.498+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.499+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975496_2377(String), 模拟测试模板-SIM_TEST_1780992975496_2377(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.497633500(LocalDateTime), system(String), 2026-06-09T16:16:15.498630800(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.500+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.501+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.501+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 2(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "FORM_FIELD", "value": "approverField"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.500626(LocalDateTime), system(String), 2026-06-09T16:16:15.501623100(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.503+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.504+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=2
+2026-06-09T16:16:15.505+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.506+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 2(Long)
+2026-06-09T16:16:15.507+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.508+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.509+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 2(Long), DRAFT(String)
+2026-06-09T16:16:15.510+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.512+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.517+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 2(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "FORM_FIELD", "value": "approverField"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.500626(LocalDateTime), system(String), 2026-06-09T16:16:15.501623(LocalDateTime), 2(Long)
+2026-06-09T16:16:15.524+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.526+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.527+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975496_2377(String), 模拟测试模板-SIM_TEST_1780992975496_2377(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.497634(LocalDateTime), system(String), 2026-06-09T16:16:15.498631(LocalDateTime), 2(Long)
+2026-06-09T16:16:15.528+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.528+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=2, version=1
+2026-06-09T16:16:15.530+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.531+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 2(Long)
+2026-06-09T16:16:15.533+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.534+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.535+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 2(Long)
+2026-06-09T16:16:15.537+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.550+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.553+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 2(Long), 2(Long), 6(Long), SIMULATE(String), 批量模拟: 2组数据(String), {"templateVersionId":2,"initiatorId":1,"initiatorDeptId":2,"formDataList":[{"approverField":"2"},{"approverField":"3"}],"operatorId":6}(String), system(String), 2026-06-09T16:16:15.549495900(LocalDateTime), system(String), 2026-06-09T16:16:15.550492700(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.555+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testSimulate_ComplexProcess_MultipleConditions" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.057">
+    <system-out><![CDATA[2026-06-09T16:16:15.562+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975562_6214, name=模拟测试模板-SIM_TEST_1780992975562_6214
+2026-06-09T16:16:15.564+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.565+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975562_6214(String), 模拟测试模板-SIM_TEST_1780992975562_6214(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.563458400(LocalDateTime), system(String), 2026-06-09T16:16:15.563458400(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.566+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.568+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.569+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 3(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "finance",
+         "condition": "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}",
+         "priority": 1},
+        {"source": "manager", "target": "end", "priority": 2},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.567446600(LocalDateTime), system(String), 2026-06-09T16:16:15.567446600(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.571+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.572+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=3
+2026-06-09T16:16:15.573+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.573+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 3(Long)
+2026-06-09T16:16:15.574+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.575+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.577+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 3(Long), DRAFT(String)
+2026-06-09T16:16:15.578+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.580+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.582+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 3(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "finance",
+         "condition": "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}",
+         "priority": 1},
+        {"source": "manager", "target": "end", "priority": 2},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.567447(LocalDateTime), system(String), 2026-06-09T16:16:15.567447(LocalDateTime), 3(Long)
+2026-06-09T16:16:15.583+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.585+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.587+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975562_6214(String), 模拟测试模板-SIM_TEST_1780992975562_6214(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.563458(LocalDateTime), system(String), 2026-06-09T16:16:15.563458(LocalDateTime), 3(Long)
+2026-06-09T16:16:15.588+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.588+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=3, version=1
+2026-06-09T16:16:15.590+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.590+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 3(Long)
+2026-06-09T16:16:15.592+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.592+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.593+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 3(Long)
+2026-06-09T16:16:15.594+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.609+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.610+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 3(Long), 3(Long), 6(Long), SIMULATE(String), 流程模拟(String), {"templateVersionId":3,"initiatorId":1,"initiatorDeptId":2,"formData":{"amount":8000},"operatorId":6}(String), system(String), 2026-06-09T16:16:15.609686900(LocalDateTime), system(String), 2026-06-09T16:16:15.609686900(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.611+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testSimulate_AuditLogWritten" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.057">
+    <system-out><![CDATA[2026-06-09T16:16:15.621+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975621_4553, name=模拟测试模板-SIM_TEST_1780992975621_4553
+2026-06-09T16:16:15.624+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.626+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975621_4553(String), 模拟测试模板-SIM_TEST_1780992975621_4553(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.624647500(LocalDateTime), system(String), 2026-06-09T16:16:15.624647500(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.627+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.629+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.630+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 4(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SPECIFIED", "value": "2"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.629792100(LocalDateTime), system(String), 2026-06-09T16:16:15.629792100(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.631+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.632+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=4
+2026-06-09T16:16:15.633+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.633+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 4(Long)
+2026-06-09T16:16:15.635+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.637+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.637+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 4(Long), DRAFT(String)
+2026-06-09T16:16:15.638+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.639+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.644+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 4(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SPECIFIED", "value": "2"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.629792(LocalDateTime), system(String), 2026-06-09T16:16:15.629792(LocalDateTime), 4(Long)
+2026-06-09T16:16:15.646+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.649+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.653+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975621_4553(String), 模拟测试模板-SIM_TEST_1780992975621_4553(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.624648(LocalDateTime), system(String), 2026-06-09T16:16:15.624648(LocalDateTime), 4(Long)
+2026-06-09T16:16:15.654+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.654+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=4, version=1
+2026-06-09T16:16:15.658+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.659+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 4(Long)
+2026-06-09T16:16:15.661+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.661+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.662+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 4(Long)
+2026-06-09T16:16:15.665+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.667+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.667+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 4(Long), 4(Long), 6(Long), SIMULATE(String), 流程模拟(String), {"templateVersionId":4,"initiatorId":1,"initiatorDeptId":2,"formData":{"amount":1000},"operatorId":6}(String), system(String), 2026-06-09T16:16:15.667690600(LocalDateTime), system(String), 2026-06-09T16:16:15.667690600(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.668+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.671+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : ==>  Preparing: SELECT id,instance_id,template_id,template_version_id,operator_id,operator_name,operation_type,operation_desc,request_params,response_result,ip_address,cost_time,create_by,create_time,update_by,update_time,deleted FROM wf_audit_log WHERE deleted=0 AND (operation_type = ? AND operator_id = ? AND template_version_id = ?)
+2026-06-09T16:16:15.672+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : ==> Parameters: SIMULATE(String), 6(Long), 4(Long)
+2026-06-09T16:16:15.673+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : <==      Total: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testSimulate_NoRealInstanceCreated" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.052">
+    <system-out><![CDATA[2026-06-09T16:16:15.682+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975681_7667, name=模拟测试模板-SIM_TEST_1780992975681_7667
+2026-06-09T16:16:15.683+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.689+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975681_7667(String), 模拟测试模板-SIM_TEST_1780992975681_7667(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.683397800(LocalDateTime), system(String), 2026-06-09T16:16:15.683397800(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.690+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.691+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.695+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 5(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SPECIFIED", "value": "2"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.690378(LocalDateTime), system(String), 2026-06-09T16:16:15.690378(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.696+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.699+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=5
+2026-06-09T16:16:15.699+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.700+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 5(Long)
+2026-06-09T16:16:15.702+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.703+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.704+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 5(Long), DRAFT(String)
+2026-06-09T16:16:15.705+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.706+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.707+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 5(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SPECIFIED", "value": "2"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.690378(LocalDateTime), system(String), 2026-06-09T16:16:15.690378(LocalDateTime), 5(Long)
+2026-06-09T16:16:15.708+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.709+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.710+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975681_7667(String), 模拟测试模板-SIM_TEST_1780992975681_7667(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.683398(LocalDateTime), system(String), 2026-06-09T16:16:15.683398(LocalDateTime), 5(Long)
+2026-06-09T16:16:15.711+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.711+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=5, version=1
+2026-06-09T16:16:15.712+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.714+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 5(Long)
+2026-06-09T16:16:15.716+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.717+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.718+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 5(Long)
+2026-06-09T16:16:15.719+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.721+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.722+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 5(Long), 5(Long), 6(Long), SIMULATE(String), 流程模拟(String), {"templateVersionId":5,"initiatorId":1,"initiatorDeptId":2,"formData":{"amount":1000},"operatorId":6}(String), system(String), 2026-06-09T16:16:15.721353(LocalDateTime), system(String), 2026-06-09T16:16:15.721353(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.723+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.726+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : ==>  Preparing: SELECT id,instance_id,template_id,template_version_id,operator_id,operator_name,operation_type,operation_desc,request_params,response_result,ip_address,cost_time,create_by,create_time,update_by,update_time,deleted FROM wf_audit_log WHERE deleted=0 AND (operation_type = ? AND template_version_id = ?)
+2026-06-09T16:16:15.727+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : ==> Parameters: SIMULATE(String), 5(Long)
+2026-06-09T16:16:15.728+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfAuditLogMapper.selectList      : <==      Total: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testSimulate_SuperiorApprover" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.046">
+    <system-out><![CDATA[2026-06-09T16:16:15.737+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975737_479, name=模拟测试模板-SIM_TEST_1780992975737_479
+2026-06-09T16:16:15.739+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.740+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975737_479(String), 模拟测试模板-SIM_TEST_1780992975737_479(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.739305200(LocalDateTime), system(String), 2026-06-09T16:16:15.739305200(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.741+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.742+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.743+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 6(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "superior", "name": "上级审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "superior"},
+        {"source": "superior", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.742296900(LocalDateTime), system(String), 2026-06-09T16:16:15.742296900(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.744+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.744+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=6
+2026-06-09T16:16:15.745+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.746+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 6(Long)
+2026-06-09T16:16:15.748+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.752+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.753+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 6(Long), DRAFT(String)
+2026-06-09T16:16:15.756+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.757+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.757+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 6(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "superior", "name": "上级审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "superior"},
+        {"source": "superior", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.742297(LocalDateTime), system(String), 2026-06-09T16:16:15.742297(LocalDateTime), 6(Long)
+2026-06-09T16:16:15.758+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.759+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.760+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975737_479(String), 模拟测试模板-SIM_TEST_1780992975737_479(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.739305(LocalDateTime), system(String), 2026-06-09T16:16:15.739305(LocalDateTime), 6(Long)
+2026-06-09T16:16:15.760+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.760+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=6, version=1
+2026-06-09T16:16:15.762+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.763+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 6(Long)
+2026-06-09T16:16:15.765+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.766+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.768+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 6(Long)
+2026-06-09T16:16:15.770+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.775+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.776+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 6(Long), 6(Long), 6(Long), SIMULATE(String), 流程模拟(String), {"templateVersionId":6,"initiatorId":1,"initiatorDeptId":2,"formData":{"amount":3000},"operatorId":6}(String), system(String), 2026-06-09T16:16:15.775209600(LocalDateTime), system(String), 2026-06-09T16:16:15.775209600(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.776+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+]]></system-out>
+  </testcase>
+  <testcase name="testBatchSimulate_MultipleDataSets" classname="com.example.workflow.ProcessSimulationIntegrationTest" time="0.042">
+    <system-out><![CDATA[2026-06-09T16:16:15.783+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 保存模板: code=SIM_TEST_1780992975783_2819, name=模拟测试模板-SIM_TEST_1780992975783_2819
+2026-06-09T16:16:15.784+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==>  Preparing: INSERT INTO wf_template ( template_code, template_name, current_version, status, form_config, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.785+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : ==> Parameters: SIM_TEST_1780992975783_2819(String), 模拟测试模板-SIM_TEST_1780992975783_2819(String), 0(Integer), DRAFT(String), {}(String), system(String), 2026-06-09T16:16:15.784187300(LocalDateTime), system(String), 2026-06-09T16:16:15.784187300(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.786+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfTemplateMapper.insert     : <==    Updates: 1
+2026-06-09T16:16:15.787+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==>  Preparing: INSERT INTO wf_template_version ( template_id, version, process_definition, form_config, status, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.788+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : ==> Parameters: 7(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "finance",
+         "condition": "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}",
+         "priority": 1},
+        {"source": "manager", "target": "end", "priority": 2},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), DRAFT(String), system(String), 2026-06-09T16:16:15.787177300(LocalDateTime), system(String), 2026-06-09T16:16:15.787177300(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.789+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateVersionMapper.insert   : <==    Updates: 1
+2026-06-09T16:16:15.789+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 发布模板: templateId=7
+2026-06-09T16:16:15.790+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==>  Preparing: SELECT id,template_code,template_name,description,category_code,current_version,status,form_config,create_by,create_time,update_by,update_time,deleted FROM wf_template WHERE id=? AND deleted=0
+2026-06-09T16:16:15.790+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : ==> Parameters: 7(Long)
+2026-06-09T16:16:15.791+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.selectById      : <==      Total: 1
+2026-06-09T16:16:15.792+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ? AND status = ?) ORDER BY version DESC LIMIT 1
+2026-06-09T16:16:15.793+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 7(Long), DRAFT(String)
+2026-06-09T16:16:15.794+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.795+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==>  Preparing: UPDATE wf_template_version SET template_id=?, version=?, process_definition=?, form_config=?, status=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.796+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : ==> Parameters: 7(Long), 1(Integer), {
+    "nodes": [
+        {"id": "start", "name": "开始", "type": "START"},
+        {"id": "manager", "name": "主管审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "SUPERIOR", "value": ""}},
+        {"id": "finance", "name": "财务审批", "type": "APPROVAL", "approvalType": "OR_SIGN",
+         "approver": {"type": "ROLE", "value": "FINANCE_MANAGER"}},
+        {"id": "end", "name": "结束", "type": "END"}
+    ],
+    "edges": [
+        {"source": "start", "target": "manager"},
+        {"source": "manager", "target": "finance",
+         "condition": "{\"field\":\"amount\",\"operator\":\"GT\",\"value\":\"5000\"}",
+         "priority": 1},
+        {"source": "manager", "target": "end", "priority": 2},
+        {"source": "finance", "target": "end"}
+    ]
+}
+(String), {}(String), PUBLISHED(String), system(String), 2026-06-09T16:16:15.787177(LocalDateTime), system(String), 2026-06-09T16:16:15.787177(LocalDateTime), 7(Long)
+2026-06-09T16:16:15.796+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.updateById                     : <==    Updates: 1
+2026-06-09T16:16:15.797+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==>  Preparing: UPDATE wf_template SET template_code=?, template_name=?, current_version=?, status=?, form_config=?, create_by=?, create_time=?, update_by=?, update_time=? WHERE id=? AND deleted=0
+2026-06-09T16:16:15.798+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : ==> Parameters: SIM_TEST_1780992975783_2819(String), 模拟测试模板-SIM_TEST_1780992975783_2819(String), 1(Integer), PUBLISHED(String), {}(String), system(String), 2026-06-09T16:16:15.784187(LocalDateTime), system(String), 2026-06-09T16:16:15.784187(LocalDateTime), 7(Long)
+2026-06-09T16:16:15.799+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.WfTemplateMapper.updateById      : <==    Updates: 1
+2026-06-09T16:16:15.799+08:00  INFO 12128 --- [approval-workflow-test] [           main] c.e.w.service.impl.TemplateServiceImpl   : 模板发布成功: templateId=7, version=1
+2026-06-09T16:16:15.803+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE deleted=0 AND (template_id = ?) ORDER BY version DESC
+2026-06-09T16:16:15.804+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : ==> Parameters: 7(Long)
+2026-06-09T16:16:15.805+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectList                     : <==      Total: 1
+2026-06-09T16:16:15.805+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==>  Preparing: SELECT id,template_id,version,process_definition,form_config,change_log,status,create_by,create_time,update_by,update_time,deleted FROM wf_template_version WHERE id=? AND deleted=0
+2026-06-09T16:16:15.806+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : ==> Parameters: 7(Long)
+2026-06-09T16:16:15.807+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.m.W.selectById                     : <==      Total: 1
+2026-06-09T16:16:15.817+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==>  Preparing: INSERT INTO wf_audit_log ( template_id, template_version_id, operator_id, operation_type, operation_desc, request_params, create_by, create_time, update_by, update_time, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-06-09T16:16:15.819+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : ==> Parameters: 7(Long), 7(Long), 6(Long), SIMULATE(String), 批量模拟: 3组数据(String), {"templateVersionId":7,"initiatorId":1,"initiatorDeptId":2,"formDataList":[{"amount":3000},{"amount":8000},{"amount":15000}],"operatorId":6}(String), system(String), 2026-06-09T16:16:15.817097700(LocalDateTime), system(String), 2026-06-09T16:16:15.817097700(LocalDateTime), 0(Integer)
+2026-06-09T16:16:15.820+08:00 DEBUG 12128 --- [approval-workflow-test] [           main] c.e.w.mapper.WfAuditLogMapper.insert     : <==    Updates: 1
+]]></system-out>
+  </testcase>
+</testsuite>

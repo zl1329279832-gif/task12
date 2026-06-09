@@ -15,7 +15,9 @@ public enum ActionType {
     DELEGATE("DELEGATE", "转交"),
     WITHDRAW("WITHDRAW", "撤回"),
     CANCEL("CANCEL", "取消"),
-    TIMEOUT("TIMEOUT", "超时");
+    TIMEOUT("TIMEOUT", "超时"),
+    SIMULATE("SIMULATE", "流程模拟"),
+    VERSION_DIFF("VERSION_DIFF", "版本对比");
 
     private final String code;
     private final String desc;
